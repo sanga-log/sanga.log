@@ -56,7 +56,7 @@ export default function SmartsocreWebPortfolioPage() {
             </>,
             <>
               Lighthouse SEO <B>83 → 92점</B>. 도메인 이전과 동시에 SEO 세팅을
-              끝내 색인 공백을 줄였습니다
+              끝냈습니다
             </>,
             "프론트엔드를 혼자 맡아 도메인 이전, 다국어, 성능, SEO, 폼 검증을 전면 개편",
           ]}
@@ -175,8 +175,8 @@ export default function SmartsocreWebPortfolioPage() {
           ]}
           retrospective={
             <>
-              LCP는 이미지 크기보다 로딩 순서가 먼저였습니다. fetchpriority 한
-              줄이 CDN 도입보다 더 크게 줄였습니다. 처음엔 원인 분석 없이
+              LCP는 이미지 크기보다 로딩 순서가 먼저였고, CDN 없이 코드 변경만으로
+              6.6s → 0.9s가 나왔습니다. 처음엔 원인 분석 없이
               CDN부터 떠올렸는데, 병목을 먼저 측정하고 접근했다면 더 빨리 풀 수
               있었을 것 같습니다.
             </>
@@ -209,7 +209,7 @@ export default function SmartsocreWebPortfolioPage() {
             <>
               Lighthouse SEO <B>83 → 92점</B>
             </>,
-            "도메인 이전과 SEO 세팅을 동시 완료해 색인 공백 최소화",
+            "도메인 이전과 SEO 세팅을 동시에 완료",
             <>
               블로그 글로 정리:{" "}
               <a

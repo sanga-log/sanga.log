@@ -4,7 +4,8 @@ export const SITE_DESCRIPTION =
   "기술영업 7년을 거쳐 개발자가 된 이상아의 기술 블로그. 만든 기능이 출시 뒤 어떻게 돌아가는지, 무엇을 왜 정했는지 적습니다.";
 export const AUTHOR_NAME = "Lee Sang-a";
 export const AUTHOR_NAME_KO = "이상아";
-export const AUTHOR_URL = `${SITE_URL}/resume`;
+// 이력서는 비공개 페이지라 저자 주소(JSON-LD)는 홈으로 둔다
+export const AUTHOR_URL = SITE_URL;
 export const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/sanga-log";
 export const AUTHOR_GITHUB_URL = "https://github.com/sanga-log";
 export const AUTHOR_SAME_AS = [AUTHOR_LINKEDIN_URL, AUTHOR_GITHUB_URL];

@@ -5,7 +5,6 @@ import {
   SITE_DESCRIPTION,
   AUTHOR_NAME,
   AUTHOR_NAME_KO,
-  AUTHOR_URL,
   AUTHOR_LINKEDIN_URL,
   AUTHOR_GITHUB_URL,
 } from '@/lib/constants';
@@ -27,18 +26,12 @@ export function GET() {
     '',
     `${AUTHOR_NAME_KO}(${AUTHOR_NAME})`,
     '',
-    `- [이력서](${AUTHOR_URL})`,
     `- [링크드인](${AUTHOR_LINKEDIN_URL})`,
     `- [GitHub](${AUTHOR_GITHUB_URL})`,
     '',
     '## 글',
     '',
     ...postLines,
-    '',
-    '## 이력서·포트폴리오',
-    '',
-    `- [이력서](${SITE_URL}/resume)`,
-    `- [포트폴리오](${SITE_URL}/portfolio)`,
     '',
   ].join('\n');
 

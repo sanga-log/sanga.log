@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Resume",
   description:
-    "이상아 이력서. 기술영업 7년을 거쳐 개발자가 된 김캐디 Product Engineer. 고객 문제 정의부터 구현, 출시 후 지표 확인까지 맡습니다.",
+    "이상아 이력서. 기술영업 7년을 거쳐 개발자가 된 김캐디 프론트엔드 엔지니어. 고객 문제 정의부터 구현, 출시 뒤 데이터로 찾은 문제 수정까지 맡습니다.",
   path: "/resume",
 });
 
@@ -77,21 +77,27 @@ function CompanyIcon({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+type Case = { title: string; lines: React.ReactNode[] };
+
 function Project({
   name,
   period,
+  role,
   description,
   tags,
   items,
+  cases,
   accent,
   first = false,
   links,
 }: {
   name: string;
   period?: string;
+  role?: string;
   description: string;
   tags: string[];
-  items: React.ReactNode[];
+  items?: React.ReactNode[];
+  cases?: Case[];
   accent: Accent;
   first?: boolean;
   links?: { label: string; href: string }[];
@@ -108,9 +114,16 @@ function Project({
           </span>
         )}
       </div>
-      <p className="mb-4 text-sm leading-relaxed text-[#7f8da9]">
+      <p
+        className={`${role ? "mb-1.5" : "mb-4"} break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]`}
+      >
         {description}
       </p>
+      {role && (
+        <p className="mb-4 break-keep [overflow-wrap:anywhere] text-sm font-medium leading-relaxed text-[#45536d]">
+          {role}
+        </p>
+      )}
       {tags.length > 0 && (
         <div className="mb-5 flex flex-wrap gap-1.5">
           {tags.map((t) => (
@@ -118,17 +131,42 @@ function Project({
           ))}
         </div>
       )}
-      <ul className="flex flex-col gap-4">
-        {items.map((item, i) => (
-          <li
-            key={i}
-            className="flex items-start gap-3 text-sm leading-[1.8] text-[#45536d]"
-          >
-            <Dot />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      {items && (
+        <ul className="flex flex-col gap-4 break-keep [overflow-wrap:anywhere]">
+          {items.map((item, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-3 text-sm leading-[1.8] text-[#45536d]"
+            >
+              <Dot />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {cases && (
+        <div className="flex flex-col gap-6 break-keep [overflow-wrap:anywhere]">
+          {cases.map((c) => (
+            <div key={c.title}>
+              <p className="flex items-start gap-3 text-sm font-bold leading-[1.8] text-[#1e1e1e]">
+                <Dot />
+                <span>{c.title}</span>
+              </p>
+              <ul className="mt-1.5 flex flex-col gap-1.5 pl-[18px]">
+                {c.lines.map((line, j) => (
+                  <li
+                    key={j}
+                    className="flex items-start gap-2 text-sm leading-[1.8] text-[#45536d]"
+                  >
+                    <span className="mt-[0.9em] inline-block h-px w-2 shrink-0 bg-[#b7bfd9]" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
       {links && links.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2 pl-6">
           {links.map((l) => (
@@ -149,11 +187,13 @@ function CompanyHeader({
   logo,
   name,
   period,
+  role,
   description,
 }: {
   logo?: { src: string; alt: string };
   name: string;
   period: string;
+  role: string;
   description: string;
 }) {
   return (
@@ -169,7 +209,10 @@ function CompanyHeader({
           </span>
         </div>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-[#7f8da9]">
+      <p className="mt-4 break-keep text-base font-bold tracking-tight text-[#1e1e1e]">
+        {role}
+      </p>
+      <p className="mt-1.5 break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]">
         {description}
       </p>
     </div>
@@ -190,7 +233,7 @@ function ProjectDivider({ accent }: { accent: Accent }) {
 
 export default function ResumePage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
       {/* ── Hero ── */}
       <section className="mb-20">
         <h1 className="text-6xl font-black tracking-tight text-[#1e1e1e] sm:text-7xl">
@@ -198,9 +241,10 @@ export default function ResumePage() {
         </h1>
         <p className="mt-7 break-keep text-base leading-[1.7] text-[#6b7790] sm:text-lg">
           기술영업 7년과 개발 4년 차, 고객 요구를 듣는 일과 직접 만드는 일을
-          모두 경험한 Product Engineer입니다. 웹·데스크톱(Electron)부터
-          백엔드까지 스택의 경계 없이 다루며, 1,000개 넘는 매장 현장의 요구를
-          기능으로 구현하고 데이터로 성과를 검증합니다.
+          모두 경험한 프론트엔드 엔지니어입니다. 웹·데스크톱(Electron) 화면을
+          중심으로 백엔드까지 다루며 1,000개 넘는 매장의 요구를 기능으로
+          구현해 왔습니다. 요청받은 그대로가 아니라 그 뒤에 있는 불편을 찾아
+          풉니다.
         </p>
         <div className="mt-8 flex items-center gap-4 text-base font-medium">
           <a
@@ -245,7 +289,8 @@ export default function ResumePage() {
               logo={{ src: "/kimcaddie-logo.png", alt: "김캐디 로고" }}
               name="주식회사 김캐디"
               period="2025.06 — 현재"
-              description="실내 골프 마켓플레이스. 무인 매장 170+개 운영, 12,000여 골프 시설 예약 지원, 누적 200만+ 다운로드. Product Engineer (2026.07 — 현재) · Frontend Engineer (2025.06 — 2026.07)"
+              role="Frontend Engineer"
+              description="실내 골프 예약 앱(누적 다운로드 200만)과 매장 운영 솔루션을 함께 제공하는 골프 플랫폼에서 프론트엔드 개발과 유지보수를 맡고 있습니다."
             />
             <ProjectDivider accent="teal" />
 
@@ -254,7 +299,8 @@ export default function ResumePage() {
               accent="teal"
               name="광고 구독 — 김캐디 사장님 광고 상품 풀스택 구축"
               period="2026.07 — 현재"
-              description="매장 사장님이 영업 담당자를 거치지 않고 마커 광고·리스팅 광고를 월 구독으로 신청하고 쿠폰까지 운영하는 상품입니다. 테이블 설계부터 화면, API, 결제 결과 처리, 배치, 어드민까지 7개 레포를 구현하고, 출시 후 운영까지 맡고 있습니다. 사장님이 직접 신청한 매장의 46%는 이전 광고 결제 이력이 없던 매장입니다."
+              role="테이블 초안부터 화면, API, 결제 결과 처리, 어드민까지 7개 레포에 걸쳐 구현했습니다."
+              description="영업 담당자 손을 거치던 마커 광고·리스팅 광고 판매를 자동화한 월 구독 상품입니다. 사장님이 직접 신청하면 매달 결제, 갱신, 쿠폰 발급까지 이어집니다."
               tags={[
                 "React",
                 "TypeScript",
@@ -262,39 +308,51 @@ export default function ResumePage() {
                 "Spring",
                 "Django",
                 "MySQL",
+                "AWS SQS",
               ]}
-              items={[
-                <>
-                  기존 쿠폰·주문·결제 테이블을 참조하고 회차 연결 테이블만 추가해
-                  신규 테이블 6개로 설계 (백엔드 리뷰 반영)
-                </>,
-                <>
-                  기존 PG·SQS 결제 흐름에 구독을 연결하고, 결과 전까지{" "}
-                  <B>결제 대기(PENDING) 상태</B>와 10초 폴링으로 처리 (실측
-                  97%가 10초 안에 확정)
-                </>,
-                <>
-                  받아 두고 안 쓰는 쿠폰으로 선착순이 일찍 마감되던 기준을,
-                  영업과 비교 후 <B>실사용 기준·받기 한도 4배</B>로 전환 (출시 후
-                  받은 쿠폰의 32.8%만 쓰여 전제 확인)
-                </>,
-                <>
-                  손님 앱 배포 없이 서버에서 재해석해 사장님 화면엔 실사용 수량만
-                  표시
-                </>,
-                <>
-                  &ldquo;두 달 무상&rdquo; 영업 합의를 결제 중단 대신{" "}
-                  <B>0원 결제</B>로 처리해 갱신·쿠폰 유지 (PG 호출 없이 성공
-                  콜백이 도는 지점 선택)
-                </>,
-                <>
-                  출시 후 12주 <B>유료 갱신 성공률 96.6%</B>, 1차 결제 실패 건의
-                  40%는 재시도로 회복
-                </>,
-                <>
-                  결제·쿠폰 데이터를 매일 대조해 에러 없이 옛 시스템에서 돌던
-                  매장을 발견, 전수 조회로 후보 7곳을 추려 매장별 처리
-                </>,
+              cases={[
+                {
+                  title:
+                    "골퍼가 받아만 두고 안 쓴 쿠폰까지 세어 일찍 마감되던 광고 쿠폰을 실제 사용 기준으로 전환",
+                  lines: [
+                    <>
+                      마커 광고는 매달 정한 수량의 할인 쿠폰을 골퍼에게 선착순으로 주는데 받기만 해도 수량이 줄어
+                      실제로 쓰인 쿠폰은 적은데도 마감됐다는 매장 문의가 영업을 거쳐 이어짐
+                    </>,
+                    <>
+                      받은 수 기준은 두고 상한만 3~4배 올리는 최소 수정안부터 따져 봤지만 실제 사용이 원래
+                      수량을 넘을 수 있어 <B>사용 수가 월 수량에 닿으면 발급을 막고</B> 받기는 4배까지로 상향
+                    </>,
+                    <>
+                      골퍼가 보는 남은 수량도 사용 수 기준으로 바꿨고 쿠폰 화면이 웹뷰라{" "}
+                      <B>앱 배포 없이 바로 운영 반영</B>
+                    </>,
+                    <>
+                      전환 뒤 끝난 회차의 4배 상한 쿠폰을 다시 재 보니 받은 쿠폰 중 실제로 쓰인 것은 32.2%였고
+                      받기 상한까지 찬 쿠폰 종류는 전체의 1.2%뿐이라{" "}
+                      <B>4배 상한이 골퍼의 쿠폰 받기를 거의 막지 않음</B>을 확인
+                    </>,
+                  ],
+                },
+                {
+                  title:
+                    "첫 갱신에서 레거시 구독 매장만 쿠폰 없이 광고비가 결제되던 것을 직접 만든 갱신 알림으로 발견",
+                  lines: [
+                    <>
+                      출시 사흘 뒤 레거시 구독 매장들이 새 시스템에서 처음 갱신되던 날 매장별 현황을 보내게 해
+                      둔 슬랙 알림에서 ‘쿠폰 없음’을 보고 새 회차 쿠폰이 0장인 매장을 바로 추려 냄
+                    </>,
+                    <>
+                      원인은 이틀 전 이관 보정에서 레거시 쿠폰을 갱신 때 복제하지 않게 바꾸면서 새 회차로 이어
+                      줄 경로가 빠진 것이었음
+                    </>,
+                    <>
+                      복제하면 평생 누적 한도가 한 달 예산으로 넘어가기 때문에 복제 대신 기존 쿠폰의{" "}
+                      <B>발급 종료일을 새 회차 끝까지 늘려 다시 연결</B>하게 발견 당일 고치고 이미 갱신된 매장도
+                      복구
+                    </>,
+                  ],
+                },
               ]}
               links={[
                 {
@@ -314,35 +372,69 @@ export default function ResumePage() {
 
             <Project
               accent="teal"
-              name="Kaddie Web — 해외 실내 골프 예약 B2C 웹 서비스"
-              period="2025.09 — 현재"
-              description="김캐디의 해외 스크린골프·연습장 예약 웹입니다. 회사 최초 해외 매출을 만든 서비스로, 태국·필리핀·미국 매장에서 운영 중입니다. 회원가입·로그인부터 예약, 회원권 구매·취소, 예약 내역까지 고객 화면 전반을 개발했습니다."
-              tags={["React", "TypeScript", "Recoil", "styled-components"]}
-              items={[
-                <>
-                  운영시간·게임 소요시간·룸별 기예약·현재 이전 시간,{" "}
-                  <B>네 조건을 통과한 슬롯만 활성화</B>해 운영 룰과 어긋난 예약을
-                  슬롯 선택 시점에 차단 (동시성 충돌은 백엔드 최종 검증)
-                </>,
-                <>
-                  회원권 결제 결과가 최대 5초 안에 온다는 것을 백엔드와 확인해
-                  WebSocket 대신 1초 간격 5회 폴링으로 설계,{" "}
-                  <B>대기 중 결제 버튼 비활성화로 중복 청구 차단</B>
-                </>,
-                <>
-                  Google Sheets 번역 변경분만 빌드 시 감지해 6개 언어 파일에
-                  반영하는 파이프라인 구축, 빠진 번역은 기본 언어로 대체 (번역
-                  CMS는 규모 대비 비용으로 제외)
-                </>,
-                <>
-                  Sheets 인증 키는{" "}
-                  <B>AWS Secrets Manager에서 빌드 시점에만 주입하고 종료 직후 삭제</B>
-                </>,
+              name="김캐디 사장님 — 스크린골프 매장 B2B SaaS"
+              period="2025.07 — 현재"
+              role="프론트엔드 개발자 한 명과 기능을 나눠 PC·모바일 화면을 개발했고 지금은 전담해 장애 대응과 성능 개선을 하고 있습니다."
+              description="국내 1,000개 넘는 매장이 쓰는 서비스로, 골퍼는 김캐디 앱으로 예약하고 매장 사장님은 여기서 예약·가격·정산을 관리합니다."
+              tags={[
+                "React",
+                "TypeScript",
+                "Electron",
+                "Recoil",
+                "MUI 5",
+                "Socket.IO",
+                "React Hook Form",
+                "Zod",
+                "nginx",
+                "AWS CloudWatch",
+                "Datadog",
+              ]}
+              cases={[
+                {
+                  title:
+                    "사장님 설치 순서에서만 드러난 맥 실행 크래시를 내부 이름 영문화로 해결",
+                  lines: [
+                    <>
+                      매장 요청마다 칩별로 따로 만들던 맥 설치 파일을 universal 하나로 합친 뒤 다운로드 링크를 걸기 전에
+                      사장님이 하는 순서대로 dmg를 받아 설치하고 실행해 보다가 실행 직후 꺼지는 크래시를 발견
+                    </>,
+                    <>
+                      원인은 Finder로 옮길 때 앱 안쪽 한글 이름의 저장 형식(NFC·NFD)이 위치마다 섞이는 것이었고
+                      바이트 단위로 비교해 찾아냄
+                    </>,
+                    <>
+                      형식 차이가 없는 영문으로 <B>앱 안쪽 이름만 바꾸고</B> 사장님이 응용 프로그램 폴더에서 보는
+                      이름은 한글로 유지
+                    </>,
+                  ],
+                },
+                {
+                  title:
+                    "열 때마다 JS 7.5MB를 다시 받던 사장님 웹의 ALB 전송량 91% 절감",
+                  lines: [
+                    <>
+                      해시가 붙은 JS까지 캐시를 막는 no-store이고 gzip이 꺼져 있다는 동료 백엔드 개발자의 진단과
+                      설정안을 받아 적용과 검증을 맡음
+                    </>,
+                    <>
+                      같은 이미지를 쓰는 중국 배포와 해시 없는 루트 파일까지 영향을 확인했고{" "}
+                      <B>두 번째 새로고침의 JS 0B를 통과 기준</B>으로 개발 서버에서 검증
+                    </>,
+                    <>
+                      배포 전 9일과 10월 한 달의 일평균으로 <B>전송량은 290.2GB → 25.3GB</B>, 요청 수는 40% 줄었고
+                      같은 기간 API를 받는 다른 ALB는 그대로여서 이 설정의 효과로 판단
+                    </>,
+                  ],
+                },
               ]}
               links={[
                 {
-                  label: "포트폴리오: Kaddie Web",
-                  href: "https://sangalog.com/portfolio/kaddie-web",
+                  label: "nginx 설정으로 전송량 91% 줄이기",
+                  href: "https://sangalog.com/blog/nginx-gzip-static-cache",
+                },
+                {
+                  label: "맥 universal 전환과 실행 크래시",
+                  href: "https://sangalog.com/blog/electron-mac-universal-nfd-crash",
                 },
               ]}
             />
@@ -351,7 +443,8 @@ export default function ResumePage() {
               accent="teal"
               name="AI Coach — AI 기반 골프 스윙 분석 데스크톱 앱"
               period="2025.07 — 현재"
-              description="무인 스크린골프 매장의 시뮬레이터 PC에서 고객 스윙을 실시간으로 AI 분석·코칭하는 Electron 데스크톱 앱입니다. 입사 직후 프로토타입을 이어받아 프론트엔드를 혼자 맡았고, 상용화를 위한 시뮬레이터 업체 데모와 매장 설치 테스트에 직접 나갔습니다."
+              role="입사 직후 프로토타입을 이어받아 프론트엔드 전체를 개발했고 설치·업데이트의 불편을 줄이려 배포 자동화도 만들었습니다."
+              description="무인 스크린골프 매장의 시뮬레이터 PC에서 고객 스윙을 실시간으로 AI 분석·코칭하는 Electron 데스크톱 앱입니다."
               tags={[
                 "React",
                 "TypeScript",
@@ -359,43 +452,49 @@ export default function ResumePage() {
                 "Recoil",
                 "WebSocket",
                 "ECharts",
-                "AWS",
+                "AWS S3",
                 "i18next",
               ]}
-              items={[
-                <>
-                  시뮬레이터 6종·현장 8곳에서 <B>설치 테스트와 장애 진단</B>,
-                  단계별 로그로 앱 실행·경로 문제와 영상 인식 문제를 분리
-                </>,
-                <>
-                  영상 개수·파일명·폴더가 시뮬레이터마다 달라, 한 파일명만 받던
-                  인식을 <B>같은 시간대 영상을 한 스윙으로 묶는 방식</B>으로
-                  재작성
-                </>,
-                <>
-                  매장 PC에서 JSON을 고치던 설정을{" "}
-                  <B>어드민 관리로 옮기자고 제안</B>, MAC 주소만 등록하면 설정을
-                  받는 클라이언트 구현 (API는 백엔드 동료)
-                </>,
-                <>
-                  새 exe 링크로 재설치해 매장마다 구버전이 남던 업데이트를, 빌드
-                  시 S3 업로드·실행 시 버전 비교로 바꿔{" "}
-                  <B>해외 매장도 재부팅만으로 반영</B>
-                </>,
-                <>
-                  업체가 경로를 직접 설정하겠다고 요청했을 때, 여러 매장 자동화와
-                  설정 오류 위험을 근거로 <B>서버 관리 유지</B>
-                </>,
-                <>
-                  STOMP 재연결 후 응답이 끊기는 장애를 진단, 클라이언트가 캐싱한
-                  최초 세션 ID를 서버가 폐기하고 있어{" "}
-                  <B>서버 발급 ID만 쓰도록</B> 바꿔 재발 차단
-                </>,
-                <>
-                  일본 1호점 다국어에서 UI 번역만으로는 AI 답변이 한국어로 나와,{" "}
-                  <code>languageTypeCd</code>를 모든 서버 요청에 실어{" "}
-                  <B>AI 응답·TTS까지 언어 전환</B>
-                </>,
+              cases={[
+                {
+                  title:
+                    "시뮬레이터마다 달라 현장에서만 드러나던 실행·인식 장애를 찾아가 진단",
+                  lines: [
+                    <>
+                      회사 직영 무인 매장에서는 기기마다 앱을 직접 돌려 봤고 매장에 없는 기기나 협력 제의가 온 기기는
+                      업체를 찾아가 시연해 현장 8곳에서 시뮬레이터 6종을 테스트함
+                    </>,
+                    <>
+                      단계마다 로그를 남겨 장애가 영상을 읽어 올 경로의 문제인지 영상을 판별하지 못하는 인식의 문제인지
+                      나눴고 경로 문제는 매장 설정값으로 바로잡음
+                    </>,
+                    <>
+                      인식 문제는 시뮬레이터마다 다른 영상 파일 이름을 조건에 하나씩 더해야 인식되던 방식 때문이라{" "}
+                      <B>확장자 기준으로 바꿨고</B> 한 스윙에 파일이 여러 개 생기면 쓰기가 끝난 가장 최근 파일 하나만 읽게 함
+                    </>,
+                  ],
+                },
+                {
+                  title:
+                    "매장 PC에서 손으로 고치던 설정을 어드민으로 옮기고 업데이트 자동화",
+                  lines: [
+                    <>
+                      매장 PC의 JSON 파일을 열어 고치던 설정을 <B>어드민에서 관리하자고 제안</B>했고 백엔드 동료가 만든
+                      API에 맞춰 MAC 주소만 등록하면 설정을 받아 오는 클라이언트를 만듦
+                    </>,
+                    <>
+                      경로를 직접 설정하겠다는 업체 요청도 있었지만 여러 매장을 한 번에 관리할 수 없고 설정 오류 위험이
+                      커서 거절하고 어드민 관리를 유지함
+                    </>,
+                    <>
+                      빌드하면 S3에 올라가고 앱이 켜질 때 버전을 비교해 스스로 업데이트하게 해서 해외 매장도 재부팅만
+                      하면 새 버전이 반영됨
+                    </>,
+                    <>
+                      매장 설치도 exe 전달 → MAC 등록 → 경로 입력의 세 단계로 줄어듦
+                    </>,
+                  ],
+                },
               ]}
               links={[
                 {
@@ -407,79 +506,32 @@ export default function ResumePage() {
 
             <Project
               accent="teal"
-              name="김캐디 사장님 — 스크린골프 매장 B2B SaaS"
-              period="2025.07 — 현재"
-              description="골프 매장 사장님을 위한 B2B SaaS입니다. PC와 모바일 프론트엔드를 담당하고 있고, 국내 1,000개 넘는 매장이 사용하고 있습니다."
-              tags={[
-                "React",
-                "TypeScript",
-                "Electron",
-                "Recoil",
-                "MUI 5",
-                "Socket.IO",
-                "React Hook Form",
-                "Zod",
+              name="Kaddie Web — 실내 골프 예약 B2C 웹 서비스"
+              period="2025.09 — 현재"
+              role="해외 고객 화면은 프론트엔드 개발자 한 명과 나눠 개발했고 이후 전담하며 다국어 빌드 파이프라인과 국내 전화 예약 화면을 만들었습니다."
+              description="매장 전화 자동응답(ARS)으로 들어온 골퍼가 앱 없이 전화번호만으로 예약하는 웹으로, 새 예약 경로를 시험하는 데도 씁니다. 처음에는 해외 매장 예약 웹으로 만들어 태국·필리핀·미국 매장에 도입했습니다."
+              tags={["React", "TypeScript", "Recoil", "styled-components"]}
+              cases={[
+                {
+                  title:
+                    "자동 번역이 켜진 골퍼 폰에서만 멈추던 국내 예약 화면의 원인을 제보 사진 한 장으로 찾아 수정",
+                  lines: [
+                    <>
+                      영업이 올린 사진 속 오류 문구가 번역돼 있는 것을 단서로 같은 상황을 만들어 보니 번역기가 바꿔 넣은
+                      글자를 React가 지우려다 멈추는 것이 재현됨
+                    </>,
+                    <>
+                      해외 골퍼에게는 번역이 필요해 <B>국내 진입에서만 번역을 막고</B> 오류 화면도 따로 둬 제보 2시간
+                      안에 운영에 배포함
+                    </>,
+                  ],
+                },
               ]}
-              items={[
-                <>
-                  사장님 웹 nginx에 gzip·정적 파일 장기 캐시 적용,{" "}
-                  <B>ALB 일평균 전송량 91%↓, 요청 수 40%↓</B> (배포 전후
-                  CloudWatch 비교)
-                </>,
-                <>
-                  운영팀이 월초 심야에 대기하며 직접 바꾸던 가격 변경에 지정일
-                  예약 반영 구현, 예약 중 즉시 변경이 막히던 충돌은{" "}
-                  <B>&ldquo;즉시는 항상 제출, 새 예약만 차단&rdquo; 규칙</B>으로
-                  당일 정리
-                </>,
-                <>
-                  숫자 코드와 글자로 섞여 있던 요금 분류를{" "}
-                  <B>요일 상수로 바꾸자고 백엔드에 제안</B>, 프론트는 옛
-                  데이터를 새 분류로 읽는 폴백 매핑 구현
-                </>,
-                <>
-                  최종 제출에 몰려 있던 검증을{" "}
-                  <B>&ldquo;가장 먼저 알 수 있는 시점에서 차단&rdquo;</B>으로
-                  재배치: 검수 중이면 진입 즉시 차단, 변경 없는 제출은{" "}
-                  <code>ref</code> 스냅샷 비교로 서버 호출 생략
-                </>,
-                <>
-                  외부 폼(JotForm)으로는 UI·검증을 바꿀 수 없던 매장 양도양수
-                  신청을 자체 페이지로 이전, zod <code>superRefine</code> 한
-                  벌로 양도인·양수인 분기와 <B>단계 이동·최종 제출 이중 검증</B>
-                </>,
-              ]}
-            />
-
-            <Project
-              accent="teal"
-              name="전사 업무 자동화 · AI 워크플로우"
-              description="현장에서 반복되던 작업을 자동화로 옮기고, 동료가 그대로 가져다 쓸 수 있게 사내 가이드와 블로그로 공유했습니다."
-              tags={[]}
-              items={[
-                <>
-                  <span className="block">
-                    SVG 도면 변환 자동화: 매장 도면 room_id 매핑 수작업을 Claude
-                    스킬로 옮겨 디자이너가 개발자 없이 직접 변환
-                  </span>
-                  <span className="mt-2 block">
-                    <BlogBadge
-                      href="https://blog.kimcaddie.com/start-claude-skill"
-                      label="SVG 도면 변환 자동화"
-                      accent="teal"
-                    />
-                  </span>
-                </>,
-                <>
-                  주차 매장 설정의 <B>개발자 수정 13건 → 0건</B>, 새로 세팅한
-                  7개 매장을 영업팀이 개발자 없이 완료 (공유 후 12주, 직전
-                  3개월 대비·어드민 수정 이력 기준)
-                </>,
-                <>
-                  주차장마다 다른 로그인 화면용 스크립트를 개발자 요청 대신 Claude
-                  스킬로 생성, 폼을 미리 못 읽는 사이트는 실행 시점에 탐지 (동료
-                  프롬프트 확장)
-                </>,
+              links={[
+                {
+                  label: "포트폴리오: Kaddie Web",
+                  href: "https://sangalog.com/portfolio/kaddie-web",
+                },
               ]}
             />
           </div>
@@ -490,100 +542,45 @@ export default function ResumePage() {
               logo={{ src: "/smartscore-logo.png", alt: "스마트스코어 로고" }}
               name="주식회사 스마트스코어"
               period="2023.04 — 2025.06"
-              description="골프 O2O 플랫폼. 국내 골프장 70% 제휴, 누적 회원 400만+. Frontend Engineer"
+              role="Frontend Engineer"
+              description="골프장 IT 솔루션과 골퍼 앱(국내외 사용자 약 400만 명)을 함께 제공하는 골프 플랫폼에서 골프장 관리자 대시보드와 앱 서비스, 공식 웹사이트의 프론트엔드 개발을 맡았습니다."
             />
             <ProjectDivider accent="blue" />
 
             <Project
               first
               accent="blue"
-              name="모바일 네트워크 광고 시스템"
-              period="2024.12 — 2025.06"
-              description="사내 처음으로 앱에 모바일 네트워크 광고를 도입한 프로젝트입니다. 사내 다른 개발팀도 광고 위치 번호 하나로 광고를 호출할 수 있는 공통 모듈을 설계했습니다."
-              tags={["Vue2", "Webpack"]}
-              items={[
-                <>
-                  load·open 동시 호출로 다른 페이지에서 광고가 뜨던 race를{" "}
-                  <B>
-                    <code>preload</code> / <code>load</code> / <code>open</code>{" "}
-                    3단계 분리
-                  </B>
-                  로 해결 (<code>RepeatableLoad</code>로 닫힌 뒤 자동 재load)
-                </>,
-                <>
-                  4가지 광고 타입을 처리하는 <B>공통 Mixin 모듈 설계</B>,{" "}
-                  사내 다른 개발팀도 <code>idx</code> 한 줄로 광고 호출
-                </>,
-                <>
-                  전면 광고 로딩(4~10초)·재생(5초) 중 추가 클릭으로 포인트만
-                  차감되던 문제를,{" "}
-                  <B>광고 호출 시 카운팅 플래그를 잠그고 닫힘 콜백에서 푸는 가드</B>
-                  로 차단
-                </>,
-              ]}
-              links={[
-                {
-                  label: "포트폴리오: 모바일 광고",
-                  href: "https://sangalog.com/portfolio/mobile-ads",
-                },
-              ]}
-            />
-
-            <Project
-              accent="blue"
-              name="클럽 페이지 — 골프장 운영 데이터 대시보드"
-              period="2024.03 — 2025.06"
-              description="골프장 운영자가 내장객 분석과 매장 운영 지표를 보는 대시보드입니다."
-              tags={["Vue3", "Pinia", "Highcharts", "Vite"]}
-              items={[
-                <>
-                  차트 8개 동시 호출로 초기 로드가 30초까지 걸리던 병목을 진단,
-                  백엔드와 병목 API 분리·캐싱 전략을 협의해 응답 지연 제거
-                </>,
-                <>
-                  <B>TBT 3,180ms → 320ms (90%↓)</B>: Intersection Observer로
-                  화면에 보이는 차트만 호출
-                </>,
-              ]}
-              links={[
-                {
-                  label: "Intersection Observer 차트 최적화",
-                  href: "https://sangalog.com/blog/intersection-observer",
-                },
-              ]}
-            />
-
-            <Project
-              accent="blue"
               name="국내외 공식 웹사이트"
-              period="2023.08 — 2025.06"
-              description="스마트스코어 국내·해외 공식 웹사이트를 혼자 개발했습니다. 6개국 다국어를 지원합니다."
+              period="2023.08 — 2025.05"
+              role="프론트엔드 개발을 전담해 해외용 다국어 사이트를 만들고 2025년 4월 국내 사이트를 전면 개편했습니다."
+              description="회사 사업을 소개하고 골프장 제휴 문의를 받는 웹사이트로, 7개 언어로 서비스합니다."
               tags={["Vue3", "TypeScript", "Vite", "i18n", "Zod", "Unhead"]}
-              items={[
-                <>
-                  글로벌 공식 웹사이트(6개국 다국어) 단독 구축 후 국내 전면
-                  개편까지 담당, 도메인 이전·성능·SEO·폼 검증 재설계
-                </>,
-                <>
-                  <B>LCP 6.6s → 0.9s (86%↓)</B>, CLS 0.737 → 0: 이미지 WebP
-                  전환과 preload·fetchpriority, 이미지 CDN 없이 코드 변경만으로
-                </>,
-                <>
-                  도메인 이전 시 색인 초기화에 대비해
-                  사이트맵·robots.txt·Schema.org·Unhead 메타데이터를 이전과 동시
-                  적용,{" "}
-                  <B>Lighthouse SEO 83 → 92</B>
-                </>,
-                <>
-                  풀 폼 라이브러리 대신 <B>검증 로직만 Zod로 분리</B>, 흩어진
-                  정규식을 단일 스키마로 모으고 <code>isSubmitted</code>로 제출
-                  후부터 실시간 검증
-                </>,
+              cases={[
+                {
+                  title:
+                    "히어로 이미지가 늦게 뜨고 푸터가 밀리던 첫 화면의 로딩·레이아웃 수정",
+                  lines: [
+                    <>
+                      Lighthouse로 진단해 보니 원인은 히어로 이미지의 대기·로드 시간과 크기를 지정하지 않은 이미지였음
+                    </>,
+                    <>
+                      히어로 이미지는 preload·fetchpriority로 먼저 받게 했고 이미지 크기와 RouterView 최소 높이를
+                      지정해 푸터가 밀리지 않게 함
+                    </>,
+                    <>
+                      퍼블리셔의 WebP 전환과 합쳐 <B>LCP 6.6s → 0.9s</B>, CLS 0.737 → 0이 됨
+                    </>,
+                  ],
+                },
               ]}
               links={[
                 {
                   label: "포트폴리오: 공식 웹사이트 개편",
                   href: "https://sangalog.com/portfolio/smartscore-web",
+                },
+                {
+                  label: "기사: 공식 홈페이지 전면 개편 (조선비즈)",
+                  href: "https://biz.chosun.com/sports/sports_general/2025/04/22/LEOVALK5YYP3ILRNVI7TNWLLYE/",
                 },
                 {
                   label: "Lighthouse 성능 최적화 (LCP·CLS)",
@@ -592,10 +589,6 @@ export default function ResumePage() {
                 {
                   label: "SPA SEO 최적화",
                   href: "https://sangalog.com/blog/seo-optimization",
-                },
-                {
-                  label: "Vue + Zod 폼 검증",
-                  href: "https://sangalog.com/blog/vue-zod-validation",
                 },
               ]}
             />
@@ -606,7 +599,8 @@ export default function ResumePage() {
             <CompanyHeader
               name="효성강전(주)"
               period="2014.08 — 2021.12"
-              description="효성중공업 전동기·감속기 공식 특약점. Technical Sales Manager"
+              role="Technical Sales Manager"
+              description="효성중공업이 만드는 전동기와 감속기, 펌프를 판매·납품하는 공식 특약점입니다."
             />
             <ProjectDivider accent="neutral" />
             <Project
@@ -614,33 +608,69 @@ export default function ResumePage() {
               accent="neutral"
               name="전동기·감속기 기술영업"
               period="2014.08 — 2021.12"
-              description="롯데케미칼, 한화파워(구 한화파워시스템), 광신기계공업, 영풍정밀 등 석유화학 플랜트 및 펌프·압축기 제조사의 주 거래처를 전담해 플랜트 증설·유지보수·해외 수출 프로젝트에 저압·고압 전동기와 감속기를 공급했습니다."
+              description="롯데케미칼, 한화파워(구 한화파워시스템), 광신기계공업, 영풍정밀 등 석유화학 플랜트와 펌프·압축기 제조사의 주 거래처를 전담해 플랜트 증설·유지보수·해외 수출 프로젝트에 전동기와 감속기를 공급했습니다."
               tags={[]}
               items={[
                 <>
-                  고객사 플랜트 기술사양서에서 취부방식·보호등급·주위온도,
-                  효율·방폭·선급 인증 등 <B>요구 사양을 정리</B>해 견적·입찰
-                  담당, 본사와 단가·납기 협상
-                </>,
-                <>
-                  발주 전 고객 요구와 본사 설계 스펙을 대조하고, 설계상 출력이
-                  부족하면 고객사와 재협의해 사양을 확정, 제작 단계
-                  재작업(Rework) 위험 감소
+                  고객사 플랜트 기술사양서의 요구 사양(취부 방식·보호 등급·주위
+                  온도, 효율·방폭·선급 인증)을 본사 설계와 대조해 견적·입찰
+                  담당, 설계 출력이 모자라면 고객사와 재협의해{" "}
+                  <B>발주 전 사양 확정</B>
                 </>,
                 <>
                   해외 건(우즈베키스탄 CNG 설비 등)은 영문 사양서로 납품국
-                  효율등급을 확인하고, 방폭 인증(<B>ATEX·TR-CU·IECEx</B>)은
+                  효율등급을 확인하고 방폭 인증(<B>ATEX·TR-CU·IECEx</B>)은
                   보유분과 대조해 없는 인증 비용을 견적에 반영
                 </>,
                 <>
-                  제작 일정을 주기적으로 확인하고, 파업·자재 수급 지연 때는 자재
-                  업체에 직접 연락해 일정 차질을 줄임. 담당 거래처는 이탈 없이
-                  수년간 거래가 이어짐
+                  본사와 단가·납기를 협상하고 제작 일정을 주기적으로 확인,
+                  파업·자재 수급 지연 때는 자재 업체에 직접 연락해 일정 차질을
+                  줄임
                 </>,
               ]}
             />
           </div>
         </div>
+      </section>
+
+      {/* ── AI & Automation ── */}
+      <section className="mb-20">
+        <h2 className="mb-12 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0e0e0e] sm:text-5xl">
+          AI & Automation
+        </h2>
+        <Project
+          first
+          accent="teal"
+          name="영업·디자인 반복 업무 자동화"
+          role="Claude 스킬 두 개를 만들었고 영업·디자인팀이 개발자 없이 씁니다."
+          description="김캐디 사내에서 반복되던 업무를 자동화하거나 Claude 스킬로 바꾼 작업 모음입니다."
+          tags={[]}
+          cases={[
+            {
+              title:
+                "새 주차 사이트마다 개발자에게 맡기던 키오스크 자동 로그인을 영업이 직접 생성",
+              lines: [
+                <>
+                  동료가 만든 프롬프트는 개발자 도구로 HTML 세 조각을 따 와야 했기 때문에 <B>로그인 주소와 계정만 받아
+                  페이지를 분석하는 스킬</B>로 확장함
+                </>,
+                <>
+                  주소만으로 페이지를 미리 읽을 수 없는 사이트는 실행할 때 입력 칸을 찾게 했고 주차장 코드를 먼저 넣는
+                  다단계 로그인과 특수문자 비밀번호는 템플릿과 JSON 검증으로 처리함
+                </>,
+                <>
+                  슬랙 요청을 세어 보니 공유 전 3개월 동안 6건이던 <B>개발자 요청이 공유 뒤 14주 동안 0건</B>
+                </>,
+              ],
+            },
+          ]}
+          links={[
+            {
+              label: "SVG 도면 변환 자동화",
+              href: "https://blog.kimcaddie.com/start-claude-skill",
+            },
+          ]}
+        />
       </section>
 
       {/* ── Activities ── */}
@@ -653,16 +683,23 @@ export default function ResumePage() {
             <p className="text-lg font-bold tracking-tight text-[#1e1e1e]">
               특허 등록 공동 발명자
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#7f8da9]">
-              AI 골프 레슨 방법 및 컴퓨팅 장치 (등록번호 10-2952712, 2026.04.17
-              등록, 권리자 주식회사 김캐디). AI Coach 앱 프론트엔드 개발로 기여
+            <p className="mt-2 break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]">
+              AI 골프 레슨 방법 및 컴퓨팅 장치 (등록번호 10-2952712, 권리자
+              주식회사 김캐디). AI Coach 앱 프론트엔드 개발 담당
             </p>
+            <div className="mt-3">
+              <BlogBadge
+                href="https://patents.google.com/patent/KR102952712B1/ko"
+                label="특허 정보 보기"
+                accent="neutral"
+              />
+            </div>
           </div>
           <div>
             <p className="text-lg font-bold tracking-tight text-[#1e1e1e]">
               AWS Certified Cloud Practitioner
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#7f8da9]">
+            <p className="mt-2 break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]">
               2026.04 취득
             </p>
           </div>
@@ -670,9 +707,8 @@ export default function ResumePage() {
             <p className="text-lg font-bold tracking-tight text-[#1e1e1e]">
               기술 블로그 · 포트폴리오 운영
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#7f8da9]">
-              Next.js로 직접 만든 개인 사이트입니다. 프로젝트에서 마주친 문제와
-              결정 과정을 글로 정리하고, 포트폴리오를 함께 운영합니다.
+            <p className="mt-2 break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]">
+              Next.js로 만든 개인 사이트입니다.
             </p>
             <div className="mt-3">
               <BlogBadge
@@ -686,9 +722,6 @@ export default function ResumePage() {
             <p className="text-lg font-bold tracking-tight text-[#1e1e1e]">
               MDN 공식문서 한글 번역 기여
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#7f8da9]">
-              MDN Web Docs 한국어 번역 프로젝트 참여
-            </p>
             <div className="mt-3">
               <BlogBadge
                 href="https://github.com/mdn/translated-content/pull/18975"
@@ -701,7 +734,7 @@ export default function ResumePage() {
             <p className="text-lg font-bold tracking-tight text-[#1e1e1e]">
               바닐라코딩 웹 개발 부트캠프
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#7f8da9]">
+            <p className="mt-2 break-keep [overflow-wrap:anywhere] text-sm leading-relaxed text-[#7f8da9]">
               Prep / Bootcamp 과정, 2022.03 — 2022.12
             </p>
           </div>

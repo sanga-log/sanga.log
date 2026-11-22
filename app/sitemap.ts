@@ -2,15 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/posts';
 import { SITE_URL } from '@/lib/constants';
 
-// /portfolio 목록과 같은 순서
-const PORTFOLIO_SLUGS = [
-  'ad-subscribe',
-  'kaddie-web',
-  'ai-coach',
-  'smartscore-web',
-  'mobile-ads',
-];
-
+// 이력서·포트폴리오는 제출할 곳에 링크로만 건네는 비공개 페이지라 넣지 않는다 (각 layout의 noindex와 짝)
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
 
@@ -34,26 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1.0,
     },
-    {
-      url: `${SITE_URL}/resume`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/portfolio`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
   ];
 
-  const portfolioEntries: MetadataRoute.Sitemap = PORTFOLIO_SLUGS.map((slug) => ({
-    url: `${SITE_URL}/portfolio/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...portfolioEntries, ...postEntries];
+  return [...staticPages, ...postEntries];
 }
