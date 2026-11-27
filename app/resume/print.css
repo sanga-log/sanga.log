@@ -1,0 +1,158 @@
+/* A4 PDF 출력용. 화면(피그마 시안 크기)은 그대로 두고 인쇄할 때만 문서 크기로 줄인다 */
+@page {
+  size: A4;
+  margin: 9mm 12mm;
+}
+
+@media print {
+  body:has(.resume-root) header,
+  body:has(.resume-root) nav,
+  body:has(.resume-root) footer {
+    display: none !important;
+  }
+
+  .resume-root {
+    max-width: none;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 글자 크기 */
+  .resume-root :is(.text-6xl, .sm\:text-7xl) {
+    font-size: 20pt;
+    line-height: 1.1;
+  }
+  .resume-root :is(.text-4xl, .sm\:text-5xl) {
+    font-size: 14pt;
+    line-height: 1.2;
+  }
+  .resume-root :is(.text-2xl, .sm\:text-3xl) {
+    font-size: 12pt;
+  }
+  .resume-root :is(.text-lg, .sm\:text-lg, .text-xl, .sm\:text-xl) {
+    font-size: 10pt;
+  }
+  .resume-root .text-base {
+    font-size: 9pt;
+  }
+  .resume-root .text-sm {
+    font-size: 8.5pt;
+  }
+  .resume-root .text-xs {
+    font-size: 7.5pt;
+  }
+  .resume-root :is(.leading-\[1\.8\], .leading-relaxed, .leading-\[1\.7\]) {
+    line-height: 1.5;
+  }
+
+  /* 여백 */
+  .resume-root .mb-20 {
+    margin-bottom: 24pt;
+  }
+  .resume-root .mb-12 {
+    margin-bottom: 10pt;
+  }
+  .resume-root .mt-12 {
+    margin-top: 18pt;
+  }
+  .resume-root :is(.mt-7, .mt-8) {
+    margin-top: 6pt;
+  }
+  .resume-root .mb-8 {
+    margin-bottom: 8pt;
+  }
+  .resume-root .mb-4,
+  .resume-root .mb-5 {
+    margin-bottom: 4pt;
+  }
+  .resume-root .mt-4 {
+    margin-top: 3pt;
+  }
+  /* 회사와 회사 사이 */
+  .resume-root .gap-20 {
+    gap: 28pt;
+  }
+  .resume-root .gap-6 {
+    gap: 8pt;
+  }
+  .resume-root .mt-1\.5 {
+    margin-top: 2.5pt;
+  }
+  .resume-root .gap-1\.5 {
+    gap: 2.5pt;
+  }
+  .resume-root li.py-5 {
+    padding-top: 4pt;
+    padding-bottom: 4pt;
+  }
+
+  /* 사례 제목과 하위 줄의 위계: 제목은 한 단계 크게, 하위 줄은 한 단계 옅게 */
+  .resume-root .gap-6 > div > p {
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+  .resume-root .gap-6 > div > ul > li {
+    color: #56627a;
+  }
+  /* 프로젝트 설명·역할과 사례 사이를 띄운다 */
+  .resume-root .gap-6 {
+    margin-top: 6pt;
+  }
+
+  /* 로고·태그 */
+  .resume-root :is(.size-12, .sm\:size-14) {
+    width: 22pt;
+    height: 22pt;
+  }
+  .resume-root .rounded-full.px-3 {
+    padding: 0.5pt 5pt;
+  }
+  .resume-root .rounded.px-2\.5 {
+    padding: 1pt 5pt;
+  }
+
+  /* 줄 하나는 쪽 사이에서 끊지 않고, 사례 제목은 첫 하위 줄과 같은 쪽에 둔다 */
+  .resume-root li {
+    break-inside: avoid;
+  }
+  .resume-root .gap-6 > div > p {
+    break-after: avoid;
+  }
+  /* 프로젝트 아래 글 링크 줄은 마지막 사례와 같은 쪽에 둔다 */
+  .resume-root .mt-4.flex-wrap {
+    break-before: avoid;
+  }
+  /* 3쪽은 AI & Automation부터 시작한다(1쪽 김캐디 앞 두 프로젝트, 2쪽 나머지 경력) */
+  .resume-root > section:nth-of-type(3) {
+    break-before: page;
+  }
+  .resume-root h2 {
+    break-after: avoid;
+  }
+  /* 3쪽(AI & Automation·Skills·Activities)은 자리가 남으므로 문단 사이를 넓힌다 */
+  .resume-root > section:nth-of-type(n + 3).mb-20 {
+    margin-bottom: 36pt;
+  }
+  .resume-root > section:nth-of-type(n + 3) h2.mb-12 {
+    margin-bottom: 14pt;
+  }
+  .resume-root > section:nth-of-type(n + 3) .gap-6 {
+    gap: 16pt;
+    margin-top: 10pt;
+  }
+  .resume-root > section:nth-of-type(n + 3) .mt-1\.5 {
+    margin-top: 5pt;
+  }
+  .resume-root > section:nth-of-type(n + 3) .gap-1\.5 {
+    gap: 6pt;
+  }
+  .resume-root > section:nth-of-type(n + 3) li.py-5 {
+    padding-top: 8pt;
+    padding-bottom: 8pt;
+  }
+  /* 화면에서 두 줄로 나눈 섹션 제목은 인쇄에서 한 줄로 */
+  .resume-root h2 br {
+    display: none;
+  }
+}

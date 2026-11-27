@@ -1,0 +1,148 @@
+/* 프론트엔드 공고용 이력서(/resume/frontend)의 A4 PDF 출력용.
+   상위 resume/print.css는 .resume-root만 잡으므로 이 페이지(.resume-fe-root)에는 이 파일만 적용된다.
+   @page는 전역이라 상위 파일과 같은 값으로 둔다 */
+@page {
+  size: A4;
+  margin: 9mm 12mm;
+}
+
+@media print {
+  body:has(.resume-fe-root) header,
+  body:has(.resume-fe-root) nav,
+  body:has(.resume-fe-root) footer {
+    display: none !important;
+  }
+
+  .resume-fe-root {
+    max-width: none;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 글자 크기 */
+  .resume-fe-root :is(.text-6xl, .sm\:text-7xl) {
+    font-size: 20pt;
+    line-height: 1.1;
+  }
+  .resume-fe-root :is(.text-4xl, .sm\:text-5xl) {
+    font-size: 14pt;
+    line-height: 1.2;
+  }
+  .resume-fe-root :is(.text-2xl, .sm\:text-3xl) {
+    font-size: 12pt;
+  }
+  .resume-fe-root :is(.text-lg, .sm\:text-lg, .text-xl, .sm\:text-xl) {
+    font-size: 10pt;
+  }
+  .resume-fe-root .text-base {
+    font-size: 9pt;
+  }
+  .resume-fe-root .text-sm {
+    font-size: 8.5pt;
+  }
+  .resume-fe-root .text-xs {
+    font-size: 7.5pt;
+  }
+  .resume-fe-root :is(.leading-\[1\.8\], .leading-relaxed, .leading-\[1\.7\]) {
+    line-height: 1.5;
+  }
+
+  /* 여백 */
+  .resume-fe-root .mb-20 {
+    margin-bottom: 24pt;
+  }
+  .resume-fe-root .mb-12 {
+    margin-bottom: 10pt;
+  }
+  .resume-fe-root .mt-12 {
+    margin-top: 18pt;
+  }
+  .resume-fe-root :is(.mt-7, .mt-8) {
+    margin-top: 6pt;
+  }
+  .resume-fe-root .mb-8 {
+    margin-bottom: 8pt;
+  }
+  .resume-fe-root .mb-4,
+  .resume-fe-root .mb-5 {
+    margin-bottom: 4pt;
+  }
+  .resume-fe-root .mt-4 {
+    margin-top: 3pt;
+  }
+  /* 회사와 회사 사이 */
+  .resume-fe-root .gap-20 {
+    gap: 28pt;
+  }
+  .resume-fe-root .gap-6 {
+    gap: 8pt;
+  }
+  .resume-fe-root .mt-1\.5 {
+    margin-top: 2.5pt;
+  }
+  .resume-fe-root .gap-1\.5 {
+    gap: 2.5pt;
+  }
+  .resume-fe-root li.py-5 {
+    padding-top: 4pt;
+    padding-bottom: 4pt;
+  }
+
+  /* 사례 제목과 하위 줄의 위계: 제목은 한 단계 크게, 하위 줄은 한 단계 옅게 */
+  .resume-fe-root .gap-6 > div > p {
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+  .resume-fe-root .gap-6 > div > ul > li {
+    color: #56627a;
+  }
+  /* 프로젝트 설명·역할과 사례 사이를 띄운다 */
+  .resume-fe-root .gap-6 {
+    margin-top: 6pt;
+  }
+
+  /* 로고·태그 */
+  .resume-fe-root :is(.size-12, .sm\:size-14) {
+    width: 22pt;
+    height: 22pt;
+  }
+  .resume-fe-root .rounded-full.px-3 {
+    padding: 0.5pt 5pt;
+  }
+  .resume-fe-root .rounded.px-2\.5 {
+    padding: 1pt 5pt;
+  }
+
+  /* 줄 하나는 쪽 사이에서 끊지 않고, 사례 제목은 첫 하위 줄과 같은 쪽에 둔다 */
+  .resume-fe-root li {
+    break-inside: avoid;
+  }
+  .resume-fe-root .gap-6 > div > p {
+    break-after: avoid;
+  }
+  /* 프로젝트 아래 글 링크 줄은 마지막 사례와 같은 쪽에 둔다 */
+  .resume-fe-root .mt-4.flex-wrap {
+    break-before: avoid;
+  }
+  /* 1쪽 김캐디 앞 두 프로젝트(사장님·AI Coach), 2쪽 광고 구독·스마트스코어,
+     3쪽은 효성 기술영업부터 Skills·AI & Automation·Activities */
+  .resume-fe-root > section:nth-of-type(2) .gap-20 > div:nth-child(3) {
+    break-before: page;
+  }
+  .resume-fe-root h2 {
+    break-after: avoid;
+  }
+  /* Skills 줄은 3쪽에 맞게 촘촘히 */
+  .resume-fe-root .skill-row {
+    padding-top: 2.5pt;
+    padding-bottom: 2.5pt;
+  }
+  .resume-fe-root .skill-row:first-child {
+    padding-top: 0;
+  }
+  /* 화면에서 두 줄로 나눈 섹션 제목은 인쇄에서 한 줄로 */
+  .resume-fe-root h2 br {
+    display: none;
+  }
+}
