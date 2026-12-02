@@ -123,8 +123,8 @@
   .resume-root .mt-4.flex-wrap {
     break-before: avoid;
   }
-  /* 3쪽은 AI & Automation부터 시작한다(1쪽 김캐디 앞 두 프로젝트, 2쪽 나머지 경력) */
-  .resume-root > section:nth-of-type(3) {
+  /* 3쪽은 효성강전부터 시작한다(1쪽 김캐디 앞 두 프로젝트, 2쪽 김캐디 나머지·스마트스코어, 3쪽 효성·Skills·Activities) */
+  .resume-root > section:nth-of-type(2) .gap-20 > div:nth-child(3) {
     break-before: page;
   }
   .resume-root h2 {
@@ -150,6 +150,56 @@
   .resume-root > section:nth-of-type(n + 3) li.py-5 {
     padding-top: 8pt;
     padding-bottom: 8pt;
+  }
+  /* 1쪽(상단·광고 구독·AI Coach)은 아래가 남으므로 이름을 키우고 간격을 넓힌다 */
+  .resume-root > section:first-of-type h1 {
+    font-size: 30pt;
+  }
+  .resume-root > section:first-of-type.mb-20 {
+    margin-bottom: 30pt;
+  }
+  .resume-root > section:first-of-type .mt-7 {
+    margin-top: 10pt;
+  }
+  .resume-root > section:first-of-type .mt-8 {
+    margin-top: 10pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(3), :nth-child(4))
+    .gap-6 {
+    gap: 12pt;
+    margin-top: 9pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(3), :nth-child(4))
+    .gap-1\.5 {
+    gap: 4pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:nth-child(4) {
+    margin-top: 24pt;
+  }
+  /* 2쪽(사장님·자동화·스마트스코어)이 넘치지 않게 사례 간격을 조금 줄인다 */
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(5), :nth-child(6))
+    .gap-6 {
+    gap: 6pt;
+    margin-top: 4pt;
+  }
+  .resume-root > section:nth-of-type(2) .gap-20 {
+    gap: 20pt;
   }
   /* 화면에서 두 줄로 나눈 섹션 제목은 인쇄에서 한 줄로 */
   .resume-root h2 br {
