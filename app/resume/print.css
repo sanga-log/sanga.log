@@ -1,7 +1,7 @@
-/* A4 PDF 출력용. 화면(피그마 시안 크기)은 그대로 두고 인쇄할 때만 문서 크기로 줄인다 */
+/* A4 3쪽 PDF 출력용 — /resume 화면과 동일한 구성, 쾌적한 행간과 여백 유지 */
 @page {
   size: A4;
-  margin: 9mm 12mm;
+  margin: 11mm 13mm;
 }
 
 @media print {
@@ -18,20 +18,20 @@
     print-color-adjust: exact;
   }
 
-  /* 글자 크기 */
+  /* 글자 크기와 읽기 편한 행간 */
   .resume-root :is(.text-6xl, .sm\:text-7xl) {
-    font-size: 20pt;
-    line-height: 1.1;
+    font-size: 22pt;
+    line-height: 1.15;
   }
   .resume-root :is(.text-4xl, .sm\:text-5xl) {
-    font-size: 14pt;
+    font-size: 14.5pt;
     line-height: 1.2;
   }
   .resume-root :is(.text-2xl, .sm\:text-3xl) {
     font-size: 12pt;
   }
   .resume-root :is(.text-lg, .sm\:text-lg, .text-xl, .sm\:text-xl) {
-    font-size: 10pt;
+    font-size: 9.8pt;
   }
   .resume-root .text-base {
     font-size: 9pt;
@@ -43,61 +43,58 @@
     font-size: 7.5pt;
   }
   .resume-root :is(.leading-\[1\.8\], .leading-relaxed, .leading-\[1\.7\]) {
-    line-height: 1.5;
+    line-height: 1.58;
   }
 
-  /* 여백 */
+  /* 균형 잡힌 여백 (3쪽 맞춤 + 행간 확보) */
   .resume-root .mb-20 {
-    margin-bottom: 24pt;
+    margin-bottom: 20pt;
   }
   .resume-root .mb-12 {
     margin-bottom: 10pt;
   }
   .resume-root .mt-12 {
-    margin-top: 18pt;
+    margin-top: 15pt;
   }
   .resume-root :is(.mt-7, .mt-8) {
-    margin-top: 6pt;
+    margin-top: 7pt;
   }
   .resume-root .mb-8 {
-    margin-bottom: 8pt;
+    margin-bottom: 9pt;
   }
   .resume-root .mb-4,
   .resume-root .mb-5 {
-    margin-bottom: 4pt;
+    margin-bottom: 5pt;
   }
   .resume-root .mt-4 {
-    margin-top: 3pt;
+    margin-top: 4.5pt;
   }
-  /* 회사와 회사 사이 */
   .resume-root .gap-20 {
-    gap: 28pt;
+    gap: 22pt;
   }
   .resume-root .gap-6 {
-    gap: 8pt;
+    gap: 8.5pt;
+    margin-top: 6pt;
   }
   .resume-root .mt-1\.5 {
-    margin-top: 2.5pt;
+    margin-top: 3.5pt;
   }
   .resume-root .gap-1\.5 {
-    gap: 2.5pt;
+    gap: 3.5pt;
   }
   .resume-root li.py-5 {
-    padding-top: 4pt;
-    padding-bottom: 4pt;
+    padding-top: 5.5pt;
+    padding-bottom: 5.5pt;
   }
 
-  /* 사례 제목과 하위 줄의 위계: 제목은 한 단계 크게, 하위 줄은 한 단계 옅게 */
+  /* 사례 제목과 하위 줄 위계 */
   .resume-root .gap-6 > div > p {
     font-size: 9pt;
     line-height: 1.5;
+    break-after: avoid;
   }
   .resume-root .gap-6 > div > ul > li {
-    color: #56627a;
-  }
-  /* 프로젝트 설명·역할과 사례 사이를 띄운다 */
-  .resume-root .gap-6 {
-    margin-top: 6pt;
+    color: #4b566b;
   }
 
   /* 로고·태그 */
@@ -106,102 +103,22 @@
     height: 22pt;
   }
   .resume-root .rounded-full.px-3 {
-    padding: 0.5pt 5pt;
+    padding: 1pt 5.5pt;
   }
   .resume-root .rounded.px-2\.5 {
-    padding: 1pt 5pt;
+    padding: 1pt 5.5pt;
   }
 
-  /* 줄 하나는 쪽 사이에서 끊지 않고, 사례 제목은 첫 하위 줄과 같은 쪽에 둔다 */
+  /* 페이지 끊김 보호 */
   .resume-root li {
     break-inside: avoid;
   }
-  .resume-root .gap-6 > div > p {
-    break-after: avoid;
-  }
-  /* 프로젝트 아래 글 링크 줄은 마지막 사례와 같은 쪽에 둔다 */
   .resume-root .mt-4.flex-wrap {
     break-before: avoid;
-  }
-  /* 3쪽은 효성강전부터 시작한다(1쪽 김캐디 앞 두 프로젝트, 2쪽 김캐디 나머지·스마트스코어, 3쪽 효성·Skills·Activities) */
-  .resume-root > section:nth-of-type(2) .gap-20 > div:nth-child(3) {
-    break-before: page;
   }
   .resume-root h2 {
     break-after: avoid;
   }
-  /* 3쪽(AI & Automation·Skills·Activities)은 자리가 남으므로 문단 사이를 넓힌다 */
-  .resume-root > section:nth-of-type(n + 3).mb-20 {
-    margin-bottom: 36pt;
-  }
-  .resume-root > section:nth-of-type(n + 3) h2.mb-12 {
-    margin-bottom: 14pt;
-  }
-  .resume-root > section:nth-of-type(n + 3) .gap-6 {
-    gap: 16pt;
-    margin-top: 10pt;
-  }
-  .resume-root > section:nth-of-type(n + 3) .mt-1\.5 {
-    margin-top: 5pt;
-  }
-  .resume-root > section:nth-of-type(n + 3) .gap-1\.5 {
-    gap: 6pt;
-  }
-  .resume-root > section:nth-of-type(n + 3) li.py-5 {
-    padding-top: 8pt;
-    padding-bottom: 8pt;
-  }
-  /* 1쪽(상단·광고 구독·AI Coach)은 아래가 남으므로 이름을 키우고 간격을 넓힌다 */
-  .resume-root > section:first-of-type h1 {
-    font-size: 30pt;
-  }
-  .resume-root > section:first-of-type.mb-20 {
-    margin-bottom: 30pt;
-  }
-  .resume-root > section:first-of-type .mt-7 {
-    margin-top: 10pt;
-  }
-  .resume-root > section:first-of-type .mt-8 {
-    margin-top: 10pt;
-  }
-  .resume-root
-    > section:nth-of-type(2)
-    .gap-20
-    > div:first-child
-    > div:is(:nth-child(3), :nth-child(4))
-    .gap-6 {
-    gap: 12pt;
-    margin-top: 9pt;
-  }
-  .resume-root
-    > section:nth-of-type(2)
-    .gap-20
-    > div:first-child
-    > div:is(:nth-child(3), :nth-child(4))
-    .gap-1\.5 {
-    gap: 4pt;
-  }
-  .resume-root
-    > section:nth-of-type(2)
-    .gap-20
-    > div:first-child
-    > div:nth-child(4) {
-    margin-top: 24pt;
-  }
-  /* 2쪽(사장님·자동화·스마트스코어)이 넘치지 않게 사례 간격을 조금 줄인다 */
-  .resume-root
-    > section:nth-of-type(2)
-    .gap-20
-    > div:first-child
-    > div:is(:nth-child(5), :nth-child(6))
-    .gap-6 {
-    gap: 6pt;
-    margin-top: 4pt;
-  }
-  .resume-root > section:nth-of-type(2) .gap-20 {
-    gap: 20pt;
-  }
-  /* 화면에서 두 줄로 나눈 섹션 제목은 인쇄에서 한 줄로 */
   .resume-root h2 br {
     display: none;
   }
