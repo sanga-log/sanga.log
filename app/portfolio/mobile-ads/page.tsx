@@ -17,7 +17,7 @@ import { C5A_CODE, C5B_CODE } from "./_snippets";
 export const metadata = createPageMetadata({
   title: "모바일 네트워크 광고 시스템 — Portfolio",
   description:
-    "사내 처음으로 모바일 네트워크 광고를 도입한 프로젝트. 4가지 광고 타입을 한 번에 처리하는 공통 모듈을 설계한 기록. 의사결정, 트레이드오프, 회고.",
+    "앱테크 서비스 S포인트의 포인트 적립·전환 화면을 맡으며 사내 처음으로 모바일 네트워크 광고를 도입한 프로젝트. 4가지 광고 타입을 한 번에 처리하는 공통 모듈을 설계한 기록. 의사결정, 트레이드오프, 회고.",
   path: "/portfolio/mobile-ads",
 });
 
@@ -37,9 +37,11 @@ export default function MobileAdsPortfolioPage() {
           모바일 네트워크 광고 시스템
         </h1>
         <p className="text-base leading-relaxed text-gray-500 mt-4 mb-5">
-          사내 처음으로 앱에 모바일 네트워크 광고를 도입했습니다. 4가지 광고
-          타입을 한 번에 처리하는 공통 Mixin을 설계해 사내 다른 개발팀도 한 줄로
-          광고를 호출할 수 있게 했습니다.
+          골퍼가 앱 활동과 광고 시청으로 포인트를 모으는 앱테크 서비스
+          S포인트에서 포인트 적립·전환·상세 내역을 맡으면서, 광고를 보면
+          포인트가 쌓이도록 사내 처음으로 앱에 모바일 네트워크 광고를
+          붙였습니다. 4가지 광고 타입을 한 번에 처리하는 공통 Mixin을 설계해
+          사내 다른 개발팀도 한 줄로 광고를 호출할 수 있게 했습니다.
         </p>
         <div className="flex flex-wrap gap-1.5">
           {["Vue2", "Webpack"].map((t) => (
@@ -58,6 +60,7 @@ export default function MobileAdsPortfolioPage() {
               <code>idx</code> 한 줄로 광고 호출
             </>,
             "광고 로딩 중 포인트 이중 차감 가드로 사용자 손해 차단",
+            "S포인트 출시 뒤 앱 DAU 전년 동기 대비 50% 증가 (회사 발표, 2025.05)",
           ]}
         />
       </section>
@@ -95,8 +98,9 @@ export default function MobileAdsPortfolioPage() {
         <SectionLabel>내 역할과 협업</SectionLabel>
         <BulletList
           items={[
-            "직접 한 일: 광고 호출 구조 설계, 공통 Mixin 모듈, 포인트 전환 화면과 차감 가드",
+            "직접 한 일: 포인트 적립·S캐시 전환 화면, 포인트 적립·차감 상세 내역, 광고 호출 구조 설계, 공통 Mixin 모듈, 포인트 차감 가드",
             "함께한 일: 광고 SDK 호출과 close 콜백은 네이티브 앱(AOS/iOS) 쪽과 인터페이스를 맞췄습니다.",
+            "맡지 않은 일: 출석체크·룰렛·사다리 미션 화면은 다른 프론트 개발자가 만들었습니다.",
           ]}
         />
       </section>
@@ -260,7 +264,7 @@ export default function MobileAdsPortfolioPage() {
               <p>
                 앱 안에는 광고 시청이나 미니게임으로 <B>포인트를 모으고</B>, 그
                 포인트를 <B>실제로 쓸 수 있는 캐시로 전환</B>하는 보상 흐름이
-                있는데, 이걸 직접 구현했습니다. 전환 버튼은 5번 클릭마다 전면
+                있는데, 그중 포인트 적립·전환을 직접 구현했습니다. 전환 버튼은 5번 클릭마다 전면
                 비디오 광고가 트리거되는 구조였습니다.
               </p>
               <p>

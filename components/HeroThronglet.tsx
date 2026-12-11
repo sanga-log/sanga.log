@@ -5,7 +5,7 @@ import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 const NAME = "이상아";
-const INTRO_TEXT = `B2B 기술영업 7년 → 4년차 프론트엔드 개발자.\n낯선 도메인을 받아들이고 다른 직군과 일하는 환경에 익숙합니다.`;
+const INTRO_TEXT = `B2B 기술영업 7년 → 프론트엔드 4년차.\n고객의 말을 기술 요구로 바꾸고, 직접 만들어 현장에 붙이고, 출시 뒤 숫자로 확인합니다.`;
 
 const SPRITE_URL = "/images/thronglet.png";
 const SPRITE_COLS = 4;

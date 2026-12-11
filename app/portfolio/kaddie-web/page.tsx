@@ -12,7 +12,7 @@ import {
   FlowArrow,
   FlowAside,
 } from "../_components";
-import { C3_CODE, C4A_CODE, C4B_CODE } from "./_snippets";
+import { C4A_CODE, C4B_CODE } from "./_snippets";
 
 export const metadata = createPageMetadata({
   title: "Kaddie Web — Portfolio",
@@ -37,17 +37,16 @@ export default function KaddieWebPortfolioPage() {
           Kaddie Web
         </h1>
         <p className="text-base leading-relaxed text-gray-500 mt-4 mb-5">
-          해외 스크린골프·연습장 예약 B2C 웹입니다. 회사의 첫 해외 매출을 만든
-          서비스로, 태국·필리핀·미국 매장에서 운영 중입니다. 예약 슬롯 검증, 결제
-          결과 폴링, 다국어 빌드 파이프라인을 맡았습니다.
+          해외 스크린골프·연습장 예약 B2C 웹입니다. 회사의 첫 해외 온라인 결제를
+          연 서비스로, 태국·필리핀·미국 매장에 도입했습니다. 회원가입부터 예약,
+          회원권 결제·취소까지 고객 화면 전반을 개발했습니다.
         </p>
         <div className="flex flex-wrap gap-1.5">
           {[
             "React",
             "TypeScript",
             "Recoil",
-            "react-query",
-            "i18next",
+            "styled-components",
           ].map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
@@ -58,12 +57,9 @@ export default function KaddieWebPortfolioPage() {
         <SectionLabel>핵심 성과</SectionLabel>
         <BulletList
           items={[
-            "회사 최초 해외 매출을 만든 서비스. 태국·필리핀·미국 3개국에서 운영 중",
+            "회사의 첫 해외 온라인 결제를 연 서비스. 태국·필리핀·미국 매장에 도입",
             "네 가지 조건을 모두 통과한 슬롯만 활성화해, 매장 규칙과 어긋난 예약을 폼 제출 전에 막았습니다",
-            <>
-              <code>react-query</code> 폴링으로 결제 결과를 확정하고, 대기 중 결제
-              버튼을 잠가 이중 청구를 막았습니다
-            </>,
+            "회원권 결제 결과를 1초 간격 최대 5회 확인하고, 주문 요청과 확인 동안 결제 버튼을 잠가 연속 클릭으로 생기는 중복 주문을 막았습니다",
             "Google Sheets 기반 6개 언어 번역 파이프라인. 변경된 부분만 빌드에 반영",
           ]}
         />
@@ -79,10 +75,10 @@ export default function KaddieWebPortfolioPage() {
           playsInline
           preload="metadata"
           controls
-          aria-label="회원권을 카드로 사고 결제 결과를 기다린 뒤, 막힌 시간을 피해 예약하고 회원권으로 결제하는 화면 녹화"
-          className="w-full h-auto border border-gray-200"
+          aria-label="회원권을 카드로 사고 결제 결과를 기다린 뒤, 막힌 시간을 피해 예약하고 회원권으로 결제하는 휴대폰 화면 녹화"
+          className="mx-auto block w-full max-w-[320px] h-auto border border-gray-200"
         />
-        <p className="mt-3 text-xs leading-relaxed text-gray-500">
+        <p className="mt-3 text-center text-xs leading-relaxed text-gray-500">
           실제 예약 웹 화면에 예시 데이터를 넣어 재현했습니다. 매장·회원·금액은 모두
           지어낸 값입니다.
         </p>
@@ -103,8 +99,8 @@ export default function KaddieWebPortfolioPage() {
         <SectionLabel>내 역할과 협업</SectionLabel>
         <BulletList
           items={[
-            "직접 한 일: 예약 슬롯 검증 로직, 결제 결과 폴링 화면, 다국어 prebuild 파이프라인과 시크릿 주입 구성",
-            "함께한 일: 결제 결과 도착 시간(최대 5초)과 실패 판정 기준은 백엔드와 맞췄고, 동시성 충돌은 백엔드가 최종 검증합니다. 번역 내용은 운영 담당자가 Google Sheets에서 관리합니다.",
+            "직접 한 일: 고객 화면 전반(회원가입·로그인, 예약, 회원권 구매·취소, 예약 내역), 예약 슬롯 검증 로직, 결제 결과 폴링, 다국어 prebuild 파이프라인과 시크릿 주입 구성",
+            "함께한 일: 결제 결과 도착 시간(최대 5초)과 실패 판정 기준은 백엔드와 맞췄고, 동시성 충돌은 백엔드가 최종 검증합니다. 번역 내용은 운영 담당자가 Google Sheets에서 관리합니다. 카드 관리·등록은 다른 개발자가 만들었습니다.",
           ]}
         />
       </section>
@@ -217,7 +213,7 @@ export default function KaddieWebPortfolioPage() {
 
         <Decision
           number={2}
-          title="결제 직후 서버 응답 지연 — react-query 폴링으로 정리"
+          title="결제 직후 서버 응답 지연 — 1초 간격 5회 폴링과 버튼 잠금"
           body={
             <>
               <p>
@@ -225,20 +221,16 @@ export default function KaddieWebPortfolioPage() {
                 구조였습니다. 백엔드와 맞춰 보니 응답이 늦어도 5초 안에는
                 도착하고, 그 이후엔 <B>백엔드도 실패로 본다</B>는 걸 알았습니다.
                 결제 완료 뒤 한 번만 확인하면 되는 흐름이라 WebSocket보다 폴링이
-                맞다고 판단했고, 이 기준을 그대로 <B>1초 간격 5회 폴링</B>으로
-                옮겨 폴링이 끝나는 시점과 백엔드의 실패 판정 시점을
-                일치시켰습니다. 덕분에 실제로는 성공인데 프론트만 실패로 표시하는
-                경우가 구조적으로 사라집니다.
+                맞다고 판단했고, 이 기준에 맞춰 <B>1초 간격 최대 5회 폴링</B>으로
+                정했습니다. 5회 안에 확정되지 않으면 실패 화면으로 보냅니다.
               </p>
               <p>
                 화면에 결과가 안 잡히면 사용자가 버튼을 한 번 더 누를 수 있는데,
                 이 <B>중복 청구</B> 위험은 플래그 두 개로 막았습니다.{" "}
                 <B>주문 제출</B>(<code>isSubmitting</code>, postOrder 호출
                 동안)과 <B>결과 확인</B>(<code>isProcessing</code>, 폴링
-                동안) 어느 단계에서든 결제 버튼이 잠깁니다.{" "}
-                <B>useMutation + useQuery refetchInterval</B>로 주문
-                생성·폴링·정지 조건을 한 책임으로 모아, 직접 짜던 가드 코드를
-                걷어냈습니다.
+                동안) 어느 단계에서든 결제 버튼이 잠깁니다. 다음 확인은 응답을
+                받은 뒤 <code>setTimeout</code>으로 1초 뒤에 겁니다.
               </p>
             </>
           }
@@ -250,71 +242,43 @@ export default function KaddieWebPortfolioPage() {
               <FlowStep>
                 <B>사용자</B>: 결제 버튼 클릭
               </FlowStep>
-              <FlowArrow label="submitOrder.mutate(payload)" />
+              <FlowArrow />
               <FlowStep>
-                <code>useMutation</code> → <code>POST /orders/create</code>
-                <FlowAside>
-                  isPending = true → 버튼 disabled 자동
-                </FlowAside>
+                주문 생성 요청
+                <FlowAside>isSubmitting = true → 버튼 잠금</FlowAside>
               </FlowStep>
-              <FlowArrow label="응답 OK → orderId 생성" />
+              <FlowArrow label="응답 OK" />
               <FlowStep>
-                <code>useQuery</code> enabled = !!orderId
-                <FlowAside>
-                  refetchInterval 1초 — 자동 폴링 시작
-                </FlowAside>
+                결제 결과 확인 (곧바로 1회, 이후 1초 간격)
+                <FlowAside>isProcessing = true → 버튼 잠금 유지</FlowAside>
               </FlowStep>
-              <FlowArrow label="checkOrder 응답 3분기" />
+              <FlowArrow label="응답 3분기" />
               <FlowStep emphasis>
-                refetchInterval 정지 조건
+                COMPLETE → 완료 화면 · FAILED → 실패 화면
                 <FlowAside>
-                  COMPLETE / FAILED → false · dataUpdateCount ≥ 5 → false
+                  그 밖에는 1초 뒤 다시 확인, 5회 안에 확정되지 않으면 실패 화면
                 </FlowAside>
-              </FlowStep>
-              <FlowArrow label="useEffect: 종결 상태 또는 타임아웃 감지" />
-              <FlowStep>
-                <code>navigate(success)</code> / <code>navigate(failed)</code>
               </FlowStep>
             </Diagram>
           }
-          snippets={[
-            {
-              filename: "src/components/payment/MembershipPayment.tsx",
-              code: C3_CODE,
-              highlight: (
-                <>
-                  <code>useMutation</code>이 주문 생성과{" "}
-                  <code>isPending</code> 신호를, <code>useQuery</code>가 1초
-                  간격 폴링과 정지 조건을 각각 한 책임으로 들고 간다.{" "}
-                  <code>refetchInterval</code>은 응답 status가{" "}
-                  <code>COMPLETE</code>/<code>FAILED</code>거나{" "}
-                  <code>dataUpdateCount</code>가 5에 도달하면 false를 반환해
-                  자동으로 멈춤 — setTimeout 재귀·수동 카운터·요청/확인 두
-                  단계 플래그를 직접 짤 필요가 없다.
-                </>
-              ),
-            },
-          ]}
           result={[
+            "결제 결과 도착 시간(최대 5초)을 백엔드와 확인해 WebSocket 대신 1초 간격 최대 5회 폴링",
             <>
-              결제 직후 서버 응답이 따라오지 못하는 구간을{" "}
-              <code>useQuery refetchInterval</code> 1초 폴링으로 채움
+              주문 요청(<code>isSubmitting</code>)·결과 확인(<code>isProcessing</code>)
+              동안 결제 버튼 잠금으로 연속 클릭 중복 주문 차단
             </>,
-            <>
-              <code>isPending</code>(주문 생성)·<code>isFetching</code>(폴링)이
-              그대로 버튼 disabled 신호로 직결돼 수동 상태 플래그 제거
-            </>,
-            <>
-              5회 도달 또는 <code>COMPLETE</code>/<code>FAILED</code> 응답 시
-              폴링 자동 정지 — setTimeout 재귀 직접 관리 제거
-            </>,
+            "5회 안에 확정되지 않으면 실패 화면으로 이동",
           ]}
           retrospective={
             <>
-              처음부터 react-query로 갔으면 더 좋았을 것 같습니다. 명령형으로
-              시작한 건 기존 axios 래퍼 패턴을 따라간 관성이었는데,{" "}
-              <code>refetchInterval</code>은 사실 이런 폴링에 딱 맞는 도구라
-              명령형 폴링을 한 줄도 짤 필요가 없었습니다.
+              폴링을 setTimeout 재귀로 짠 건 기존 axios 래퍼 패턴을 따라간
+              관성이었습니다. 다시 한다면 react-query의{" "}
+              <code>refetchInterval</code>로 시도 횟수와 정지 조건을 선언적으로
+              두겠습니다. 실패 처리도 한계로 남았습니다. 5회 안에 확정되지 않으면
+              실패 화면으로 보내는데, 실패 화면은 상태를 다시 묻지 않고 ‘다시
+              시도’가 뒤로 가기라 늦게 확정된 결제가 실패로 보일 수 있습니다.
+              실패 대신 ‘확인 중’ 화면에서 주문 상태를 다시 조회하게 했어야
+              합니다.
             </>
           }
         />
@@ -404,10 +368,8 @@ export default function KaddieWebPortfolioPage() {
                 <>
                   빌드 파이프라인 연결점은{" "}
                   <code>npm run build → prebuild → npm run i18n → fetch-translations.ts</code>
-                  입니다. 시크릿 관리도 과거{" "}
-                  <code>credentials.json</code>을 레포에 커밋하던 방식에서, 지금은
-                  AWS Secrets Manager에서 빌드할 때만 주입하고 곧바로 폐기하는
-                  쪽으로 바꿨습니다.
+                  입니다. 인증 키는 AWS Secrets Manager에서 빌드할 때만 주입하고
+                  곧바로 폐기합니다.
                 </>
               ),
             },

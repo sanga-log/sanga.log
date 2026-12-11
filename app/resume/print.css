@@ -1,0 +1,125 @@
+/* A4 3쪽 PDF 출력용 — /resume 화면과 동일한 구성, 쾌적한 행간과 여백 유지 */
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+}
+
+@media print {
+  body:has(.resume-root) header,
+  body:has(.resume-root) nav,
+  body:has(.resume-root) footer {
+    display: none !important;
+  }
+
+  .resume-root {
+    max-width: none;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 글자 크기와 읽기 편한 행간 */
+  .resume-root :is(.text-6xl, .sm\:text-7xl) {
+    font-size: 22pt;
+    line-height: 1.15;
+  }
+  .resume-root :is(.text-4xl, .sm\:text-5xl) {
+    font-size: 14.5pt;
+    line-height: 1.2;
+  }
+  .resume-root :is(.text-2xl, .sm\:text-3xl) {
+    font-size: 12pt;
+  }
+  .resume-root :is(.text-lg, .sm\:text-lg, .text-xl, .sm\:text-xl) {
+    font-size: 9.8pt;
+  }
+  .resume-root .text-base {
+    font-size: 9pt;
+  }
+  .resume-root .text-sm {
+    font-size: 8.5pt;
+  }
+  .resume-root .text-xs {
+    font-size: 7.5pt;
+  }
+  .resume-root :is(.leading-\[1\.8\], .leading-relaxed, .leading-\[1\.7\]) {
+    line-height: 1.58;
+  }
+
+  /* 균형 잡힌 여백 (3쪽 맞춤 + 행간 확보) */
+  .resume-root .mb-20 {
+    margin-bottom: 20pt;
+  }
+  .resume-root .mb-12 {
+    margin-bottom: 10pt;
+  }
+  .resume-root .mt-12 {
+    margin-top: 15pt;
+  }
+  .resume-root :is(.mt-7, .mt-8) {
+    margin-top: 7pt;
+  }
+  .resume-root .mb-8 {
+    margin-bottom: 9pt;
+  }
+  .resume-root .mb-4,
+  .resume-root .mb-5 {
+    margin-bottom: 5pt;
+  }
+  .resume-root .mt-4 {
+    margin-top: 4.5pt;
+  }
+  .resume-root .gap-20 {
+    gap: 22pt;
+  }
+  .resume-root .gap-6 {
+    gap: 8.5pt;
+    margin-top: 6pt;
+  }
+  .resume-root .mt-1\.5 {
+    margin-top: 3.5pt;
+  }
+  .resume-root .gap-1\.5 {
+    gap: 3.5pt;
+  }
+  .resume-root li.py-5 {
+    padding-top: 5.5pt;
+    padding-bottom: 5.5pt;
+  }
+
+  /* 사례 제목과 하위 줄 위계 */
+  .resume-root .gap-6 > div > p {
+    font-size: 9pt;
+    line-height: 1.5;
+    break-after: avoid;
+  }
+  .resume-root .gap-6 > div > ul > li {
+    color: #4b566b;
+  }
+
+  /* 로고·태그 */
+  .resume-root :is(.size-12, .sm\:size-14) {
+    width: 22pt;
+    height: 22pt;
+  }
+  .resume-root .rounded-full.px-3 {
+    padding: 1pt 5.5pt;
+  }
+  .resume-root .rounded.px-2\.5 {
+    padding: 1pt 5.5pt;
+  }
+
+  /* 페이지 끊김 보호 */
+  .resume-root li {
+    break-inside: avoid;
+  }
+  .resume-root .mt-4.flex-wrap {
+    break-before: avoid;
+  }
+  .resume-root h2 {
+    break-after: avoid;
+  }
+  .resume-root h2 br {
+    display: none;
+  }
+}
