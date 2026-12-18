@@ -540,20 +540,23 @@ export default function ResumePage() {
                   title: "프론트 에러 수집 구축 및 일일 점검 자동화",
                   lines: [
                     <>
-                      화면 문제를 추적할 수 있도록 프론트 에러 수집을 새로
-                      구축하고, 경로, 순번, 시각이 빠져 있고 일부가 깨지던 기존
-                      행동 로그의 JSON 형식을 정비해 로그 유실을 없앰
+                      경로와 시각 등 필수 항목이 빠지거나 손상되던 행동 로그
+                      형식을 정비해{" "}
+                      <B>
+                        깨진 JSON 비율 1.861% → 0%, 필수 항목 기록 비율 0% →
+                        99.57%
+                      </B>
+                      로 개선 (배포 전후 14일 기준)
                     </>,
                     <>
-                      에러 수집을 켠 첫날 전체 기록의 약 70%를 덮던 외부
-                      스크립트 노이즈를 번들 코드만 수집하도록 필터링해, 배포
-                      이후 외부 노이즈 없이 실제 앱 에러만 추적할 수 있게 정비
+                      에러 수집을 켠 첫날 전체 기록의 대부분을 덮던 외부
+                      스크립트 노이즈는 번들 코드만 수집하도록 필터링해, 배포
+                      이후 실제 앱 에러만 추적하도록 정비
                     </>,
                     <>
-                      매일 아침 에러를 자동 점검하는 체계를 만들어, 화면이
-                      멈추던 크래시를 테스트로 재현해 고쳐서 재발을 없앰. 고객
-                      문의보다 먼저 오류를 잡아내면서, 버그 수정 건 중 고객
-                      문의로 뒤늦게 발견되던 비율을 <B>40.0%에서 2.4%</B>로 낮춤
+                      일일 자동 점검으로{" "}
+                      <B>화면이 멈추던 크래시 2종을 찾아 테스트로 재현하고</B>{" "}
+                      수정해 재발 방지
                     </>,
                   ],
                 },
@@ -579,10 +582,6 @@ export default function ResumePage() {
                 {
                   label: "nginx 설정으로 전송량 91% 줄이기",
                   href: "https://sangalog.com/blog/nginx-gzip-static-cache",
-                },
-                {
-                  label: "맥 universal 전환과 실행 크래시",
-                  href: "https://sangalog.com/blog/electron-mac-universal-nfd-crash",
                 },
               ]}
             />
@@ -702,7 +701,7 @@ export default function ResumePage() {
               name="효성강전(주)"
               period="2014.08 — 2021.12"
               role="Sales Manager"
-              description="효성중공업 전동기 공식 특약점에서 롯데케미칼·한화파워 등 국내 주요 플랜트·산업기계 기업을 대상으로 수주부터 납품·A/S까지 전 과정을 담당했습니다."
+              description="효성중공업 전동기 공식 특약점에서 국내 주요 석유화학, 플랜트, 산업기계 대기업을 대상으로 수주부터 납품, A/S까지 전 과정을 담당했습니다."
             />
             <ProjectDivider accent="neutral" />
             <Project
@@ -754,7 +753,7 @@ export default function ResumePage() {
           />
           <ActivityItem
             title="기술 블로그 운영"
-            description="프로젝트에서 마주친 문제의 해결 과정을 기록"
+            description="프로젝트에서 마주친 문제의 해결 과정을 기록 (Next.js App Router, TypeScript, Tailwind CSS)"
             href="https://sangalog.com/"
             linkLabel="sangalog.com"
           />

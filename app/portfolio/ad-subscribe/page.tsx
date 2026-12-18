@@ -6,6 +6,7 @@ import {
   SectionLabel,
   B,
   Tag,
+  MetricGrid,
   BulletList,
   Decision,
   Diagram,
@@ -48,19 +49,35 @@ export default function AdSubscribePortfolioPage() {
           백엔드였습니다.
         </p>
         <div className="flex flex-wrap gap-1.5">
-          {["React", "TypeScript", "Kotlin", "Spring", "Django", "MySQL"].map(
-            (t) => (
-              <Tag key={t}>{t}</Tag>
-            ),
-          )}
+          {[
+            "React",
+            "TypeScript",
+            "Kotlin",
+            "Spring",
+            "Django",
+            "MySQL",
+            "AWS SQS",
+          ].map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
         </div>
       </section>
+
+      <MetricGrid
+        items={[
+          { label: "구현 범위", value: "7개 레포", sub: "설계·API·워커·어드민·화면" },
+          { label: "발급 한도 확장", value: "4배", sub: "실사용 기준 마감 전환" },
+          { label: "선마감·초과 사용", value: "0건", sub: "배포 후 종료 회차 기준" },
+          { label: "유료 갱신 성공률", value: "96.6%", sub: "출시 후 12주 집계" },
+        ]}
+      />
 
       <section className="mb-12">
         <SectionLabel>핵심 성과</SectionLabel>
         <BulletList
           items={[
-            "손님 앱 배포 없이 선착순 쿠폰 기준을 다운로드에서 실사용으로 전환",
+            "한 매장 실측(발급 4건 중 1건만 사용)을 근거로 선착순 쿠폰 기준을 실사용 마감과 발급 한도 4배 확장으로 전환 (배포 후 종료 회차 선마감·월 수량 초과 사용 0건)",
+            "회차 중 쿠폰 수정·삭제 및 어드민에서 매장별 결제 금액, 쿠폰 비율, 회차 길이를 조정할 수 있도록 기획 변경을 먼저 제안하고 서버 API까지 구현",
             "무상 합의를 0원 결제로 처리해 갱신·쿠폰 유지",
             "출시 후 데이터 대조로 에러 없이 옛 시스템에서 돌던 매장을 찾아 매장별로 처리",
             "출시 후 12주 유료 갱신 성공률 96.6%",
@@ -68,7 +85,6 @@ export default function AdSubscribePortfolioPage() {
               <code>PENDING → ACTIVE/FAILED</code> 상태 전이로, 결제 실패 건이 구독
               중으로 보이던 문제 해결
             </>,
-            "구독 취소 시 환불(외부 호출)을 먼저 실행해, 환불 실패 시 만료·노출 변경이 돌지 않게 처리 (반쯤 취소된 상태 방지)",
             "테이블 설계부터 출시 뒤 운영까지 7개 레포 직접 구현 (Kotlin/Spring 5, Django 1, React 1)",
           ]}
         />
@@ -138,6 +154,34 @@ export default function AdSubscribePortfolioPage() {
 
         <Decision
           number={1}
+          title="진행 중인 회차의 쿠폰 수정 및 어드민 기능 개편"
+          body={
+            <>
+              <p>
+                출시 후 영업팀과 CS로 진행 중인 회차의 쿠폰이나 결제 조건을
+                바꿔 달라는 요청이 꾸준히 들어왔습니다. 하지만 기존 구조는 회차
+                중간에 수치를 고치면 남은 수량 및 예산 한도가 어긋나기 때문에
+                개별적으로 대응하거나 변경 불가로 안내할 수밖에 없었습니다.
+              </p>
+              <p>
+                지속적인 요청이 반복되자 <B>사장님들의 불편사항을 정리해 기획
+                변경을 먼저 제안</B>했습니다. 진행 중인 회차에서도 사장님이
+                쿠폰을 직접 수정하고 삭제할 수 있도록 개편했고, 영업팀이
+                어드민에서 매장별 결제 금액, 쿠폰 비율, 회차 길이를 유연하게
+                조정할 수 있도록 서버 API와 화면을 함께 구현했습니다.
+              </p>
+            </>
+          }
+          result={[
+            "진행 중 회차 쿠폰의 수정·삭제를 사장님이 직접 처리할 수 있는 구조로 전환",
+            "영업팀이 어드민에서 매장별 결제 금액, 쿠폰 비율, 회차 길이를 직접 조정할 수 있도록 서버 API 및 화면 구현",
+            "배포 첫 주부터 일부 매장이 별도 문의 없이 쿠폰을 직접 수정해 사용",
+          ]}
+          retrospective="초기 설계 때는 '회차 중에는 조건을 고정한다'는 가정이 깔끔해 보였지만, 실제 매장 운영에서는 프로모션 조정이 자주 일어났습니다. 운영 제약이 반복 문의로 드러나면 임시 대응으로 버티기보다 기획 단계부터 구조를 다시 열어야 한다는 걸 배웠습니다."
+        />
+
+        <Decision
+          number={2}
           title="선착순 기준을 다운로드에서 실사용으로 — 서버에서 재해석"
           body={
             <>
@@ -194,7 +238,7 @@ export default function AdSubscribePortfolioPage() {
         />
 
         <Decision
-          number={2}
+          number={3}
           title="결제를 멈추지 말고 0원으로 — 무상 기간 처리"
           body={
             <>
@@ -246,7 +290,7 @@ export default function AdSubscribePortfolioPage() {
         />
 
         <Decision
-          number={3}
+          number={4}
           title="에러가 없는 문제 찾기 — 출시 뒤 매일 데이터 대조"
           body={
             <>
@@ -278,7 +322,7 @@ export default function AdSubscribePortfolioPage() {
         />
 
         <Decision
-          number={4}
+          number={5}
           title="신청 즉시 활성화를 버리고, 결제가 확정된 뒤 구독 열기"
           body={
             <>
@@ -329,7 +373,7 @@ export default function AdSubscribePortfolioPage() {
         />
 
         <Decision
-          number={5}
+          number={6}
           title={`"아직 모른다"를 화면으로 받기 — 폴링·타임아웃·재진입`}
           body={
             <>
@@ -392,7 +436,7 @@ export default function AdSubscribePortfolioPage() {
         />
 
         <Decision
-          number={6}
+          number={7}
           title="쿠폰·결제는 새로 만들지 않고 기존 테이블에 잇기"
           body={
             <>

@@ -21,6 +21,35 @@ export function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function MetricGrid({
+  items,
+}: {
+  items: { label: string; value: string; sub?: string }[];
+}) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-12">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className="border border-gray-200 bg-gray-50/70 px-4 py-3.5"
+        >
+          <p className="text-[11px] font-bold tracking-wide text-gray-500">
+            {item.label}
+          </p>
+          <p className="mt-1 text-xl sm:text-2xl font-black tracking-tight text-gray-900">
+            {item.value}
+          </p>
+          {item.sub && (
+            <p className="mt-1 text-[11px] leading-snug text-gray-500">
+              {item.sub}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Dot() {
   return (
     <span className="mt-[0.65em] w-1 h-1 rounded-full bg-black shrink-0 inline-block" />

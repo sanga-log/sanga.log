@@ -109,6 +109,47 @@
     padding: 1pt 5.5pt;
   }
 
+  /* 1쪽(상단·광고 구독·AI Coach)을 균형 있게 채우되 AI Coach 마지막 줄이 2쪽으로 넘치지 않도록 보정 */
+  .resume-root > section:first-of-type.mb-20 {
+    margin-bottom: 22pt;
+  }
+  .resume-root > section:first-of-type h1 {
+    font-size: 24pt;
+  }
+  .resume-root > section:first-of-type .mt-7,
+  .resume-root > section:first-of-type .mt-8 {
+    margin-top: 8pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(3), :nth-child(4)) {
+    margin-top: 15pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(3), :nth-child(4))
+    .gap-6 {
+    gap: 9.5pt;
+    margin-top: 7pt;
+  }
+  .resume-root
+    > section:nth-of-type(2)
+    .gap-20
+    > div:first-child
+    > div:is(:nth-child(3), :nth-child(4))
+    .gap-1\.5 {
+    gap: 4pt;
+  }
+
+  /* 사례 블록(제목 + 하위 줄 전체)이 페이지 사이에서 반으로 찢어지지 않도록 보호 */
+  .resume-root .gap-6 > div {
+    break-inside: avoid;
+  }
+
   /* 페이지 끊김 보호 */
   .resume-root li {
     break-inside: avoid;
