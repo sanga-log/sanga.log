@@ -5,6 +5,7 @@ import {
   SectionLabel,
   B,
   Tag,
+  MetricGrid,
   BulletList,
   Decision,
   Diagram,
@@ -14,9 +15,9 @@ import {
 } from "../_components";
 
 export const metadata = createPageMetadata({
-  title: "국내 공식 웹사이트 개편 — Portfolio",
+  title: "국내외 공식 웹사이트 구축 및 개편 — Portfolio",
   description:
-    "스마트스코어 국내 공식 웹사이트 전면 개편. LCP 6.6s→0.9s, 도메인 이전 SEO, Zod 폼 검증을 혼자 맡은 기록. 의사결정, 트레이드오프, 회고.",
+    "스마트스코어 글로벌 7개 언어(i18n) B2B 공식 웹사이트 신규 구축 및 국내 전면 개편. LCP 6.6s→0.9s, CLS 0.737→0, SEO 83→92점.",
   path: "/portfolio/smartscore-web",
 });
 
@@ -33,32 +34,48 @@ export default function SmartsocreWebPortfolioPage() {
 
       <section className="border-b border-black pb-12 mb-12">
         <h1 className="text-4xl sm:text-5xl font-black leading-tight tracking-tight">
-          국내 공식 웹사이트 개편
+          국내외 공식 웹사이트 구축 및 개편
         </h1>
         <p className="text-base leading-relaxed text-gray-500 mt-4 mb-5">
-          골프 O2O 플랫폼 공식 웹사이트의 프론트엔드를 혼자 전면 개편했습니다.
-          도메인 이전, 성능, SEO, 폼 검증을 다시 설계했습니다.
+          골프장 운영사에 IT 솔루션을 소개하고 도입 문의를 받는 B2B 공식
+          웹사이트로, 글로벌 7개 언어(i18n)를 지원합니다. 해외용 다국어 사이트
+          신규 구축부터 국내 공식 사이트 전면 개편까지 프론트엔드 개발을
+          전담했습니다. (2023.08 — 2025.06)
         </p>
         <div className="flex flex-wrap gap-1.5">
-          {["Vue3", "TypeScript", "Vite", "i18n", "Zod", "Unhead"].map((t) => (
+          {["Vue3", "Vite", "i18n", "Zod", "Unhead"].map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
         </div>
       </section>
+
+      <MetricGrid
+        items={[
+          { label: "LCP 단축", value: "6.6s → 0.9s", sub: "preload · fetchpriority=high" },
+          { label: "CLS 제거", value: "0.737 → 0", sub: "본문 최소 높이 지정" },
+          { label: "Lighthouse SEO", value: "83 → 92점", sub: "sitemap · canonical · JSON-LD" },
+          { label: "글로벌 지원", value: "7개 언어", sub: "해외 신규·국내 개편 전담" },
+        ]}
+      />
 
       <section className="mb-12">
         <SectionLabel>핵심 성과</SectionLabel>
         <BulletList
           items={[
             <>
-              LCP <B>6.6s → 0.9s (86%↓)</B>, CLS 0.737 → 0. 이미지 CDN 없이
-              코드 변경만으로 얻은 수치입니다
+              <B>LCP 6.6초 → 0.9초</B> 단축 (preload와{" "}
+              <code>fetchpriority=&quot;high&quot;</code>로 히어로 이미지 로딩
+              우선순위 앞당김, 퍼블리셔의 WebP 전환과 함께 개선)
             </>,
             <>
-              Lighthouse SEO <B>83 → 92점</B>. 도메인 이전과 동시에 SEO 세팅을
-              끝냈습니다
+              <B>CLS 0.737 → 0</B> (페이지 전환 시 푸터 밀림을 본문 최소 높이
+              지정으로 해소)
             </>,
-            "프론트엔드를 혼자 맡아 도메인 이전, 다국어, 성능, SEO, 폼 검증을 전면 개편",
+            <>
+              <B>Lighthouse SEO 83점 → 92점</B> (도메인 이전에 맞춰 sitemap,
+              canonical, JSON-LD 구조화 적용)
+            </>,
+            "해외 7개 언어 다국어 사이트 신규 구축부터 국내 공식 사이트 전면 개편까지 프론트엔드 전담",
           ]}
         />
       </section>

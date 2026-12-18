@@ -5,6 +5,7 @@ import {
   SectionLabel,
   B,
   Tag,
+  MetricGrid,
   BulletList,
   Decision,
   Diagram,
@@ -49,12 +50,22 @@ export default function AICoachPortfolioPage() {
             "Recoil",
             "WebSocket",
             "ECharts",
+            "AWS S3",
             "i18next",
           ].map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
         </div>
       </section>
+
+      <MetricGrid
+        items={[
+          { label: "현장 테스트", value: "6개 기종", sub: "직영 무인 매장·협력사 방문" },
+          { label: "중복 인식 해결", value: "1초 대기열", sub: "다중 카메라 최신 1건 전송" },
+          { label: "배포 자동화", value: "S3 + Silent", sub: "MAC 원격 설정·무인 업데이트" },
+          { label: "특허 등록", value: "공동 발명자", sub: "제10-2952712호 (2026.04)" },
+        ]}
+      />
 
       <section className="mb-12">
         <SectionLabel>핵심 성과</SectionLabel>
@@ -125,6 +136,48 @@ export default function AICoachPortfolioPage() {
 
         <Decision
           number={1}
+          title="6개 시뮬레이터 기종 현장 테스트 — 스윙 중복 인식 1초 대기열과 확장자 기준 감지"
+          body={
+            <>
+              <p>
+                사무실 개발 환경에서는 정상 동작하던 스윙 감지가 실제 무인
+                매장과 시뮬레이터 협력사 <B>6개 기종</B>에서는 다르게
+                움직였습니다. 카메라 수만큼 폴더나 영상이 동시에 생성되는
+                기종에서는 기존 파일 감지 방식이 한 번의 스윙을 여러 번 스윙한
+                것으로 중복 인식해 서버에 중복 요청을 보냈습니다.
+              </p>
+              <p>
+                감지된 영상을 즉시 보내지 않고{" "}
+                <B>대기열에 모아 마지막 생성 후 1초간 추가 인식이 없으면 최신
+                1건만 전송</B>하도록 현장에서 바로 수정했습니다. 또한
+                시뮬레이터마다 저장되는 스윙 영상 파일명이 달라 기종별 파일명
+                리스트를 코드에 직접 추가하고 재배포하던 구조를{" "}
+                <B>영상 파일 확장자 기준 감지</B>로 바꿔 새 기종이 추가되어도
+                코드 수정 없이 바로 인식되도록 개선했습니다.
+              </p>
+            </>
+          }
+          diagram={
+            <Diagram
+              title="다중 카메라 스윙 영상 중복 방지 흐름"
+              caption="파일명 화이트리스트 대신 확장자 기준으로 감지하고, 1초 대기열로 다중 카메라 중복 이벤트를 1건으로 묶습니다."
+            >
+              <FlowStep>시뮬레이터 스윙 발생 → 다중 카메라 영상 N개 생성</FlowStep>
+              <FlowArrow label="확장자 기준 필터링 (기종별 파일명 리스트 제거)" />
+              <FlowStep emphasis>대기열 수집 → 마지막 생성 후 1초간 추가 인식 대기</FlowStep>
+              <FlowArrow label="추가 입력 없음" />
+              <FlowStep>최신 영상 1건만 AI 스윙 분석 서버로 전송</FlowStep>
+            </Diagram>
+          }
+          result={[
+            "다중 카메라 시뮬레이터 기종의 스윙 중복 인식 버그를 현장에서 즉시 해결",
+            "기종별 파일명 리스트 하드코딩을 제거해 신규 시뮬레이터 테스트 시 코드 수정·재배포 없이 대응",
+          ]}
+          retrospective="하드웨어와 연동되는 데스크톱 앱은 사무실 목업만으로는 예외를 다 잡을 수 없었습니다. 현장에서 직접 로그를 보며 1초 대기열과 확장자 감지로 단순화한 뒤로 기종별 예외 코드가 크게 줄었습니다."
+        />
+
+        <Decision
+          number={2}
           title="매장 PC 설정을 어드민으로 옮기고 자동 업데이트 붙이기"
           body={
             <>
@@ -204,7 +257,7 @@ export default function AICoachPortfolioPage() {
         />
 
         <Decision
-          number={2}
+          number={3}
           title="STOMP 무응답 장애 — sessionStorage 캐싱과 서버 세션 ID 폐기 구조 충돌 식별"
           body={
             <>
@@ -242,7 +295,7 @@ export default function AICoachPortfolioPage() {
         />
 
         <Decision
-          number={3}
+          number={4}
           title="다국어 동기화 — 정적 텍스트 치환을 넘어"
           body={
             <>
@@ -281,7 +334,7 @@ export default function AICoachPortfolioPage() {
         />
 
         <Decision
-          number={4}
+          number={5}
           title="IPC를 contextBridge 최소 권한 API로 재구성"
           body={
             <>
@@ -326,7 +379,7 @@ export default function AICoachPortfolioPage() {
         />
 
         <Decision
-          number={5}
+          number={6}
           title="ECharts 모듈화 — main bundle 사이즈 사전 통제"
           body={
             <>
